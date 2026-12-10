@@ -35,6 +35,14 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
+      # Tests import some workspace packages through their built `dist`
+      # (@bdocs/parser, @bdocs/unist-utils), so the build must precede them.
+      - name: Build parser WASM
+        run: pnpm --filter @bdocs/parser build:wasm
+
+      - name: Build packages
+        run: pnpm run build
+
       - name: Tests
         run: pnpm test:all
 
@@ -47,14 +55,8 @@ jobs:
       - name: Check publishable dependencies
         run: pnpm check:publishable
 
-      - name: Build parser WASM
-        run: pnpm --filter @bdocs/parser build:wasm
-
       - name: Security Audit
         run: pnpm audit --audit-level moderate
-
-      - name: Build packages
-        run: pnpm run build
 
       # SPEC §2.3: a plugin that cannot be scanned or has high-risk calls must
       # fail the pipeline, not just warn in a manually invoked command.
