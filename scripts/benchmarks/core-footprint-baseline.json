@@ -1,7 +1,7 @@
 {
-  "createdAt": "2026-11-19T00:12:17.517Z",
-  "entryGzipBytes": 866,
-  "totalGzipBytes": 104122,
+  "createdAt": "2026-12-10T23:19:08.332Z",
+  "entryGzipBytes": 865,
+  "totalGzipBytes": 104195,
   "runtimeImports": ["@bdocs/unist-utils"],
   "files": 39
 }
