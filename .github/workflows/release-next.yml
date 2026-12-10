@@ -37,10 +37,10 @@ jobs:
         with:
           version: '0.17.0'
 
+      # The version comes from packageManager in package.json. Pinning it here
+      # too makes pnpm/action-setup@v4 fail with ERR_PNPM_BAD_PM_VERSION.
       - name: Install pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 10
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
