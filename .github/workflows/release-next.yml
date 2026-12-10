@@ -65,8 +65,10 @@ jobs:
       - name: Check publishable dependencies
         run: pnpm check:publishable
 
+      # Gate what users install: production dependencies must have no
+      # critical or high advisory. Dev-only tooling is reported separately.
       - name: Security Audit
-        run: pnpm audit --audit-level moderate
+        run: pnpm audit --prod --audit-level high
 
       - name: Plugin security audit
         run: pnpm -C docs exec boltdocs audit

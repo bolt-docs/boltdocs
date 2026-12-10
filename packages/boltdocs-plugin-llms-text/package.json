@@ -25,7 +25,7 @@
   "type": "module",
   "dependencies": {
     "@bdocs/contracts": "workspace:*",
-    "zod": "^4.3.6"
+    "zod": "^4.6.6"
   },
   "peerDependencies": {
     "boltdocs": "workspace:^"

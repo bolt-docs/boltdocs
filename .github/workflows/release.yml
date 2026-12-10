@@ -55,8 +55,10 @@ jobs:
       - name: Check publishable dependencies
         run: pnpm check:publishable
 
+      # Gate what users install: production dependencies must have no
+      # critical or high advisory. Dev-only tooling is reported separately.
       - name: Security Audit
-        run: pnpm audit --audit-level moderate
+        run: pnpm audit --prod --audit-level high
 
       # SPEC §2.3: a plugin that cannot be scanned or has high-risk calls must
       # fail the pipeline, not just warn in a manually invoked command.

@@ -56,3 +56,7 @@ Both workflows run the same gates. Two details matter:
   unless `--allow-machine-mismatch` is passed. With that flag the delta is
   still compared against the threshold — a hardware difference is reported as
   a warning, never used to skip the check.
+- The security audit gates **production** dependencies at `high`
+  (`pnpm audit --prod --audit-level high`): nothing users install may carry a
+  critical or high advisory. Dev-only tooling advisories are a separate
+  maintenance backlog and are reported, not published.

@@ -87,7 +87,7 @@
     "picomatch": "^4.0.4",
     "semver": "^7.7.4",
     "vite": "8.3.5",
-    "zod": "4.3.6"
+    "zod": "4.6.6"
   },
   "packageManager": "pnpm@10.30.2",
   "devDependencies": {
