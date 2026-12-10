@@ -1,0 +1,28 @@
+/*
+ * The "Last updated on …" line at the foot of a page.
+ *
+ * Sits below the page-nav card, separated by a hairline. The first child is the
+ * `page:footer:start` plugin slot, so `justify-content: space-between` puts the
+ * date at the right edge and leaves the left edge for whatever a plugin renders
+ * there (the contributors list, by default). Wrapping keeps a long list of
+ * contributors from squeezing the date on a narrow viewport.
+ */
+
+:where(.bdocs-last-updated) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--bdocs-space-3);
+  margin-block-start: var(--bdocs-space-16);
+  padding-block-start: var(--bdocs-space-6);
+  border-block-start: var(--bdocs-border-width) solid var(--_bdocs-line);
+  font-size: var(--bdocs-text-caption-s);
+  color: var(--_bdocs-ink-muted);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+:where(.bdocs-last-updated__date) {
+  font-style: italic;
+}

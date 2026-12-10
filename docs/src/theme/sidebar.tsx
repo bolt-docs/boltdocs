@@ -1,12 +1,12 @@
-import { Sidebar as SidebarPrimitive } from 'boltdocs/primitives'
+import { Sidebar as SidebarPrimitive } from '@bdocs/ui-base/composition'
 import { X } from 'lucide-react'
-import type { ComponentRoute } from 'boltdocs/client'
-import type { BoltdocsConfig } from 'boltdocs/client'
+
 import { I18nSelector } from '@/theme/i18n-selector'
-import { cn, useNavbar } from 'boltdocs/client'
-import { useUI } from 'boltdocs/client'
+import { cn } from '@bdocs/theme-neutral'
+
 import { Button } from '@/theme/button'
-import { resolvePublicAssetUrl } from 'boltdocs/client'
+import type { ComponentRoute, BoltdocsConfig } from '@bdocs/runtime'
+import { useNavbar, useUI, resolvePublicAssetUrl } from '@bdocs/runtime'
 
 interface SidebarProps {
   routes: ComponentRoute[]

@@ -33,7 +33,7 @@ function mark(name: string, detail?: string) {
   marks.push({ name, t, detail })
   const abs = marks[0] ? t - marks[0].t : 0
   console.log(
-    `[prof +${abs.toFixed(0).padStart(5)}ms Δ${(t - prev).toFixed(0).padStart(5)}ms] ${name}${detail ? ' — ' + detail : ''}`,
+    `[prof +${abs.toFixed(0).padStart(5)}ms Δ${(t - prev).toFixed(0).padStart(5)}ms] ${name}${detail ? ` — ${detail}` : ''}`,
   )
 }
 
@@ -64,12 +64,13 @@ async function main() {
 
   // Import from source via tsx
   const configMod = await import(
-    pathToFileURL(path.join(WORKSPACE, 'packages/core/src/node/config.ts')).href
+    pathToFileURL(path.join(WORKSPACE, 'packages/boltdocs/src/node/config.ts'))
+      .href
   )
   mark('import-config-module')
 
   // --- resolveConfig internals ---
-  const tRc = performance.now()
+  const _tRc = performance.now()
   // Manual breakdown mirroring resolveConfig
   const { loadConfigFromFile } = await import(
     pathToFileURL(path.join(root, 'node_modules/vite/dist/node/index.js')).href
@@ -86,7 +87,7 @@ async function main() {
     'boltdocs.config.mjs',
     'boltdocs.config.ts',
   ]
-  let userConfig: any = {}
+  let _userConfig: any = {}
   let configFileUsed = ''
   for (const filename of CONFIG_FILES) {
     const configPath = path.resolve(root, filename)
@@ -102,7 +103,7 @@ async function main() {
       `${filename} ${(performance.now() - tLoad).toFixed(0)}ms`,
     )
     if (loaded) {
-      userConfig = loaded.config
+      _userConfig = loaded.config
       configFileUsed = filename
       break
     }
@@ -126,7 +127,7 @@ async function main() {
   try {
     const { inspectPluginsSecurity } = await import(
       pathToFileURL(
-        path.join(WORKSPACE, 'packages/core/src/node/security/inspect.ts'),
+        path.join(WORKSPACE, 'packages/boltdocs/src/node/security/inspect.ts'),
       ).href
     )
     inspectPluginsSecurity(config, root)
@@ -138,29 +139,30 @@ async function main() {
   // createViteConfig breakdown
   const tCvcImport = performance.now()
   const indexMod = await import(
-    pathToFileURL(path.join(WORKSPACE, 'packages/core/src/node/index.ts')).href
+    pathToFileURL(path.join(WORKSPACE, 'packages/boltdocs/src/node/index.ts'))
+      .href
   )
   mark('import-index', `${(performance.now() - tCvcImport).toFixed(0)}ms`)
 
   // Time the dynamic imports inside createViteConfig by calling pieces
   const tParallel = performance.now()
-  const [reactMod, tailwindcssMod, pluginMod, routesMod, typesMod] =
+  const [_reactMod, _tailwindcssMod, pluginMod, routesMod, typesMod] =
     await Promise.all([
       import('@vitejs/plugin-react'),
       import('@tailwindcss/vite'),
       import(
         pathToFileURL(
-          path.join(WORKSPACE, 'packages/core/src/node/plugin/index.ts'),
+          path.join(WORKSPACE, 'packages/boltdocs/src/node/plugin/index.ts'),
         ).href
       ),
       import(
         pathToFileURL(
-          path.join(WORKSPACE, 'packages/core/src/node/routes/index.ts'),
+          path.join(WORKSPACE, 'packages/boltdocs/src/node/routes/index.ts'),
         ).href
       ),
       import(
         pathToFileURL(
-          path.join(WORKSPACE, 'packages/core/src/node/types-generator.ts'),
+          path.join(WORKSPACE, 'packages/boltdocs/src/node/types-generator.ts'),
         ).href
       ),
     ])
@@ -245,7 +247,9 @@ async function main() {
     transform(_code: string, id: string) {
       const starts: Map<string, number> = (globalThis as any).__tfStarts
       if (!starts?.has(id)) return null
-      const dt = performance.now() - starts.get(id)!
+      const startedAt = starts.get(id)
+      if (startedAt === undefined) return null
+      const dt = performance.now() - startedAt
       starts.delete(id)
       transformWall.total += dt
       transformWall.count++
@@ -375,7 +379,7 @@ async function main() {
     const abs = Math.round(m.t - marks[0].t)
     const delta = i === 0 ? 0 : Math.round(m.t - marks[i - 1].t)
     console.log(
-      `  ${String(abs).padStart(6)}ms  Δ${String(delta).padStart(5)}ms  ${m.name}${m.detail ? ' — ' + m.detail : ''}`,
+      `  ${String(abs).padStart(6)}ms  Δ${String(delta).padStart(5)}ms  ${m.name}${m.detail ? ` — ${m.detail}` : ''}`,
     )
   }
 
@@ -403,7 +407,9 @@ async function main() {
   transformWall.slow
     .sort((a, b) => b.ms - a.ms)
     .slice(0, 20)
-    .forEach((s) => console.log(`    ${String(s.ms).padStart(5)}ms  ${s.id}`))
+    .forEach((s) => {
+      console.log(`    ${String(s.ms).padStart(5)}ms  ${s.id}`)
+    })
 
   const report = {
     timestamp: new Date().toISOString(),

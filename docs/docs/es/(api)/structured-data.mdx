@@ -4,7 +4,7 @@ sidebarPosition: 10
 description: Helpers tipados de JSON-LD y componente StructuredData para graphs de website, artículos y breadcrumbs.
 ---
 
-# API de Structured Data
+## API de Structured Data
 
 Boltdocs emite JSON-LD para buscadores y crawlers mediante `seo.structuredData` o el componente cliente `<StructuredData />`. Es independiente del índice de búsqueda interno.
 
@@ -103,7 +103,7 @@ El `seo.structuredData` global y el de la página se emiten juntos.
 Renderiza JSON-LD desde una página en `pages-external/`:
 
 ```tsx
-import { StructuredData, createStructuredData } from 'boltdocs/client'
+import { StructuredData, createStructuredData } from '@bdocs/theme-neutral'
 
 export default function AboutPage() {
   const data = createStructuredData({

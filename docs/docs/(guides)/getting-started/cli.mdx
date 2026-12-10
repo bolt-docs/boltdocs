@@ -1,10 +1,10 @@
 ---
 title: CLI Commands
 sidebarPosition: 4
-description: All Boltdocs CLI commands — dev, build, preview, audit, doctor and generate-changelog — plus the exit codes you can use in CI.
+description: All Boltdocs CLI commands — dev, build, preview, audit, migrate, doctor and generate-changelog — plus the exit codes you can use in CI.
 ---
 
-The **Boltdocs CLI** powers the entire workflow: start your dev server, build the static site, preview the production bundle, audit your plugins for security warnings, check the health of your documentation, and generate changelog pages.
+The **Boltdocs CLI** powers the entire workflow: start your dev server, build the static site, preview the production bundle, audit your plugins for security warnings, migrate to 4.0, check the health of your documentation, and generate changelog pages.
 
 You run it with `npx boltdocs` or — once added to your `package.json` scripts — with `pnpm docs:dev`, `pnpm docs:build` and friends:
 
@@ -76,17 +76,55 @@ The scan never executes plugin code: it only reads `package.json` and the source
 
 | Exit code | Meaning |
 | :--- | :--- |
-| **`0`** | All configured plugins were scanned and contain no high-risk findings (only low/warning findings still pass). |
+| **`0`** | All configured plugins were scanned and contain no high-risk findings. |
 | **`1`** | At least one plugin has **high-risk** findings, could not be resolved, failed the scan, or the scan was truncated. |
 
-The command is fail-closed: an unresolved or unscanned plugin is treated as untrusted and never counts as "passed". Use it as a gate before merging third-party plugins:
+The command is fail-closed: an unresolved or unscanned plugin is treated as untrusted and never counts as "passed". `boltdocs build` and `boltdocs dev` additionally fail on warning-level findings unless the plugin is listed in `security.auditAllowWarnings`. Use the audit as a gate before merging third-party plugins:
 
 ```yaml title=".github/workflows/security.yml"
-- run: pnpm docs:build
-- run: pnpm docs:audit
+- run: pnpm install --frozen-lockfile
+- run: pnpm exec boltdocs audit
 ```
 
+`boltdocs build` and `boltdocs dev` run the same audit as a preflight, so an unresolved or risky plugin blocks both commands. Warnings count too; use `security.auditAllowWarnings` only for findings you have reviewed.
+
 If the audit returns `1`, your CI job fails — exactly when you want a human to review a plugin before it ships.
+
+---
+
+## `migrate` — upgrade and framework import helper
+
+Reports patterns that 4.0 changed (or patterns from another documentation framework) and optionally fixes the mechanical ones. It detects the source automatically and also works on a Boltdocs 3.x project.
+
+* **Usage:** `boltdocs migrate [root]`
+* **Options:**
+  * `--apply` writes the safe fixes
+  * `--from <source>` forces the source: `auto` (default), `boltdocs`, `docusaurus`, or `starlight`
+
+It is a **dry run by default** — nothing is written and the report is grouped by file:
+
+```bash
+# Boltdocs 3.x -> 4.0 (autodetected)
+npx boltdocs migrate
+npx boltdocs migrate --apply
+
+# Import a Docusaurus or Starlight (Astro) site
+npx boltdocs migrate --from docusaurus
+npx boltdocs migrate ./my-docs-site --from starlight --apply
+```
+
+For external frameworks the command generates a starter `boltdocs.config.ts`, converts common frontmatter and admonitions (`:::note` / `<Aside>` → `<Callout>`), copies assets, rewrites dependencies/scripts, and migrates category files, locales and versioned content when it can prove the mapping. Anything ambiguous is reported as `manual` — see the [4.0 upgrade guide](/docs/guides/operations/upgrading-4-0) for details.
+
+### Migrate exit codes (CI contract)
+
+| Exit code | Meaning |
+| :--- | :--- |
+| **`0`** | No blocking findings. Safe to upgrade. |
+| **`1`** | At least one blocking finding — the site will not build or serve correctly on 4.0 until resolved. |
+
+The two blocking findings are the ones that cause **silent** regressions: a missing `@bdocs/plugin-seo` costs you `sitemap.xml` and `robots.txt`, and the core only warns about it during the build.
+
+Findings marked `manual` are never rewritten, because a codemod that renames `onPress` to `onAction` across a file produces code that type-checks and does the wrong thing at runtime. See the [4.0 upgrade guide](/docs/guides/operations/upgrading-4-0) for what each one means.
 
 ---
 

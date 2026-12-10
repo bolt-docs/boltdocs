@@ -1,21 +1,24 @@
 import { useState } from 'react'
-import { cn } from 'boltdocs/client'
-import { useNavbar } from 'boltdocs/client'
-import { useRoutes } from 'boltdocs/client'
-import { Navbar as NavbarPrimitive } from 'boltdocs/primitives'
+import { cn } from '@bdocs/theme-neutral'
+import { Navbar as NavbarPrimitive } from '@bdocs/ui-base/composition'
 import { Button } from '@/theme/button'
 import { ChevronDown, Menu as MenuIcon, X } from 'lucide-react'
 import { Github } from '@/theme/icons'
-import { useLocation } from 'boltdocs/client'
-import { useLocalizedTo } from 'boltdocs/client'
-import { useUI } from 'boltdocs/client'
 import { SearchDialog } from '@/theme/search-dialog'
 import { I18nSelector } from '@/theme/i18n-selector'
 import { DocsTabs } from '@/theme/tabs'
-import type { NavbarLink as NavbarLinkType } from 'boltdocs/client'
+import type { NavbarLink as NavbarLinkType } from '@bdocs/theme-neutral'
+import {
+  useLocation,
+  useLocalizedTo,
+  useNavbar,
+  useRoutes,
+  useUI,
+} from '@bdocs/runtime'
 
 export function Navbar() {
-  const { links, title, logo, logoProps, github, config } = useNavbar()
+  const { links, title, logo, logoProps, social, config } = useNavbar()
+  const github = social?.find((link) => link.icon === 'github')?.link
   const { routes, allRoutes, currentRoute, isCollectionPage, currentLocale } =
     useRoutes()
   const { isSidebarOpen, toggleSidebar } = useUI()

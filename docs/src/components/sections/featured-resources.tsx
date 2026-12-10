@@ -1,13 +1,14 @@
-import { Link } from 'boltdocs/primitives'
+import { Link } from '@bdocs/ui-base/composition'
+
+import { ArrowRight } from 'lucide-react'
+import { useTranslations } from '@/i18n/index'
+import { Section } from '@/theme/section'
 import {
   resolvePublicAssetUrl,
   useConfig,
   useRecentPosts,
-} from 'boltdocs/client'
-import { formatDate } from 'boltdocs/client'
-import { ArrowRight } from 'lucide-react'
-import { useTranslations } from '@/i18n/index'
-import { Section } from '@/theme/section'
+  formatDate,
+} from '@bdocs/runtime'
 
 function PostCard({
   post,

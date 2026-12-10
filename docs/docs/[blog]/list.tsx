@@ -1,16 +1,17 @@
 import { useMemo, useState } from 'react'
+
+import { Link } from '@bdocs/ui-base/composition'
+import { Button } from '@/theme/button'
+import { Section } from '@/theme'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import {
   formatDate,
   resolvePublicAssetUrl,
   useConfig,
   useI18n,
   usePosts,
-} from 'boltdocs/client'
-import type { CollectionPost } from 'boltdocs/client'
-import { Link } from 'boltdocs/primitives'
-import { Button } from '@/theme/button'
-import { Section } from '@/theme'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+} from '@bdocs/runtime'
+import type { CollectionPost } from '@bdocs/runtime'
 
 const translations = {
   es: {

@@ -5,7 +5,7 @@ description: Learn how to set up the native lightweight GitHub feedback system t
 badge: "New"
 ---
 
-# Custom Feedback Integration
+## Custom Feedback Integration
 
 The **Custom Feedback** integration lets you collect feedback ratings (😊, 😐, 🙁) and written suggestions from your readers directly into your **GitHub Discussions** thread record without the overhead of heavy third-party iframe packages.
 
@@ -127,7 +127,7 @@ And thumb up/down feedback elements directly next to the **Copy** action inside 
 If you want to build your own custom feedback UI, import and use the lightweight client-side `useFeedback` hook:
 
 ```tsx
-import { useFeedback } from 'boltdocs/client'
+import { useFeedback } from '@bdocs/ui-base'
 
 export function MyFeedbackComponent() {
   const { rating, setRating, comment, setComment, loading, submitted, submit, error } = useFeedback()

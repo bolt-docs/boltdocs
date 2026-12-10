@@ -1,0 +1,38 @@
+{
+  "name": "{{name}}",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "boltdocs",
+    "build": "boltdocs build",
+    "preview": "boltdocs preview",
+    "doctor": "boltdocs doctor"
+  },
+  "dependencies": {
+    "@bdocs/theme-neutral": "^2.0.0",
+    "@bdocs/runtime": "^1.1.0",
+    "@bdocs/react-binding": "^1.1.0",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "{{iconLibraryPackage}}": "{{iconLibraryVersion}}"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vercel/node": "^3.2.0",
+    "boltdocs": "next",
+    "tailwindcss": "^4.3.0",
+    "typescript": "^5.0.0",
+    "@bdocs/plugin-tailwindcss": "^1.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@swc/core",
+      "esbuild",
+      "@bdocs/parser",
+      "koffi"
+    ]
+  }
+}

@@ -1,6 +1,7 @@
-import { PageNav as PN } from 'boltdocs/primitives'
-import { usePageNav } from 'boltdocs/client'
+import { PageNav as PN } from '@bdocs/ui-base/composition'
+
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { usePageNav } from '@bdocs/runtime'
 
 export function PageNav() {
   const { prevPage, nextPage } = usePageNav()

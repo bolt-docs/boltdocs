@@ -1,0 +1,376 @@
+import fs from 'node:fs'
+import { stripTags } from './utils/plain-text'
+import { MAX_PATH_LENGTH, ALLOWED_PATH_CHARS } from './security/constants'
+import { FrontmatterSchema, type FrontmatterData } from './schema/frontmatter'
+import { parseFrontmatterFast, MAX_FRONTMATTER_SIZE } from './utils/frontmatter'
+
+export {
+  MAX_PATH_LENGTH,
+  ALLOWED_PATH_CHARS,
+  FrontmatterSchema,
+  type FrontmatterData,
+}
+import { ValidationError } from './errors'
+import { error } from '@bdocs/dui'
+
+// Removed centralized constants - now in security.config.ts
+
+/**
+ * Normalizes a file path by replacing Windows backslashes with forward slashes.
+ * Ensures consistent path handling across different operating systems.
+ *
+ * @param p - The file path to normalize
+ * @returns The normalized path using forward slashes
+ */
+export function normalizePath(p: string): string {
+  return p.replace(/\\/g, '/')
+}
+
+/**
+ * Strips a numeric prefix from a file or directory name (e.g., '1.guide' -> 'guide').
+ *
+ * @param name - The name to strip
+ * @returns The name without the numeric prefix
+ */
+export function stripNumberPrefix(name: string): string {
+  return name.replace(/^\d+\./, '')
+}
+
+/**
+ * Extracts the numeric prefix from a file or directory name if it exists.
+ *
+ * @param name - The name to parse
+ * @returns The extracted number, or undefined if none exists
+ */
+export function extractNumberPrefix(name: string): number | undefined {
+  const match = name.match(/^(\d+)\./)
+  return match ? parseInt(match[1], 10) : undefined
+}
+
+/**
+ * Checks if a given file path points to a Markdown or MDX file.
+ *
+ * @param filePath - The path to check
+ * @returns True if the file ends with .md or .mdx, false otherwise
+ */
+export function isDocFile(filePath: string): boolean {
+  return /\.mdx?$/.test(filePath)
+}
+
+/**
+ * In-memory mtime cache to avoid repeated synchronous stat calls.
+ * Entries expire after 2 seconds — long enough to batch cache checks,
+ * short enough to detect changes within a dev session.
+ */
+const MTIME_TTL_MS = 2000
+const mtimeCache = new Map<string, { mtime: number; ts: number }>()
+
+/**
+ * Retrieves the modification time (mtime) of a file in milliseconds.
+ * Uses an in-memory cache with TTL to avoid repeated stat syscalls.
+ * Returns 0 if the file doesn't exist or cannot be accessed.
+ *
+ * @param filePath - The absolute path to the file
+ * @returns The modification time in milliseconds, or 0 on error
+ */
+export function getFileMtime(filePath: string): number {
+  const now = Date.now()
+  const cached = mtimeCache.get(filePath)
+  if (cached && now - cached.ts < MTIME_TTL_MS) return cached.mtime
+
+  try {
+    const mtime = fs.statSync(filePath).mtimeMs
+    mtimeCache.set(filePath, { mtime, ts: now })
+    return mtime
+  } catch {
+    return 0
+  }
+}
+
+function processFrontmatterData(
+  filePath: string,
+  raw: string,
+  validate: boolean,
+) {
+  const { data, content, rawMatter } = parseFrontmatterFast(raw)
+
+  if (rawMatter && rawMatter.length > MAX_FRONTMATTER_SIZE) {
+    logSecurityEvent(
+      'FRONTMATTER_TOO_LARGE',
+      'Frontmatter block exceeds size limit',
+      {
+        size: rawMatter.length,
+        file: filePath,
+      },
+    )
+    throw new ValidationError(
+      `Security breach: Frontmatter size exceeds limit of ${MAX_FRONTMATTER_SIZE} bytes`,
+    )
+  }
+
+  if (!validate) {
+    return { data, content }
+  }
+
+  const result = FrontmatterSchema.safeParse(data)
+  const validatedData = result.success ? result.data : {}
+
+  const sanitizedData = { ...validatedData }
+
+  if (sanitizedData.title)
+    sanitizedData.title = stripHtmlTags(sanitizedData.title).trim()
+  if (sanitizedData.description)
+    sanitizedData.description = stripHtmlTags(sanitizedData.description).trim()
+
+  return { data: sanitizedData, content }
+}
+
+/**
+ * Parses frontmatter and markdown content from a file synchronously.
+ * Uses custom parser of frontmatter. Returns the parsed data and the remaining markdown content.
+ *
+ * @param filePath - The absolute path to the markdown/mdx file
+ * @returns An object containing the parsed metadata (`data`) and the raw markdown (`content`)
+ */
+export function parseFrontmatter(
+  filePath: string,
+  validate = true,
+): {
+  data: FrontmatterData
+  content: string
+  raw: string
+} {
+  const raw = fs.readFileSync(filePath, 'utf-8')
+  try {
+    const { data, content } = processFrontmatterData(filePath, raw, validate)
+
+    if (validate && !data.lastUpdated) {
+      data.lastUpdated = getFileMtime(filePath)
+    }
+
+    return { data, content, raw }
+  } catch (e) {
+    if (e instanceof ValidationError) throw e
+    return { data: {}, content: raw, raw }
+  }
+}
+
+/**
+ * Parses frontmatter and markdown content from a file asynchronously.
+ * Uses custom parser of frontmatter. Returns the parsed data and the remaining markdown content.
+ *
+ * @param filePath - The absolute path to the markdown/mdx file
+ * @returns An object containing the parsed metadata (`data`) and the raw markdown (`content`)
+ */
+export async function parseFrontmatterAsync(
+  filePath: string,
+  validate = true,
+): Promise<{
+  data: FrontmatterData
+  content: string
+  raw: string
+}> {
+  let raw = ''
+  try {
+    raw = await fs.promises.readFile(filePath, 'utf-8')
+    const { data, content } = processFrontmatterData(filePath, raw, validate)
+
+    if (validate && !data.lastUpdated) {
+      try {
+        const stats = await fs.promises.stat(filePath)
+        data.lastUpdated = stats.mtimeMs
+      } catch {
+        data.lastUpdated = 0
+      }
+    }
+
+    return { data, content, raw }
+  } catch (e) {
+    if (e instanceof ValidationError) throw e
+    return { data: {}, content: raw, raw }
+  }
+}
+
+/**
+ * Escapes special HTML characters in a string to prevent XSS and ensure
+ * safe injection into HTML attributes or text content.
+ *
+ * @param str - The raw string to escape
+ * @returns The escaped string
+ */
+export function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+}
+
+/**
+ * Alias for escapeHtml to be used in XML contexts (like sitemaps).
+ *
+ * @param str - The raw string to escape
+ * @returns The escaped string
+ */
+export function escapeXml(str: string): string {
+  return escapeHtml(str)
+}
+
+/**
+ * Converts a file path relative to the `docsDir` into a URL route path.
+ * Handles removing extensions, converting `index` files to directory roots,
+ * and ensuring proper slash formatting.
+ *
+ * @param relativePath - The file path relative to the documentation source directory (e.g., 'guide/index.md')
+ * @returns The corresponding route path (e.g., '/guide')
+ */
+export function fileToRoutePath(relativePath: string): string {
+  // Strip number prefixes and sanitize each segment
+  const cleanedPath = normalizePath(relativePath)
+    .split('/')
+    .map((p) => sanitizeFilename(stripNumberPrefix(p)))
+    .join('/')
+
+  // Remove trailing slash if present
+  let routePath = cleanedPath.replace(/\/$/, '')
+
+  routePath = routePath.replace(/\.mdx?$/, '')
+
+  // Handle index files → directory root. `_index.md` is the documented
+  // collection landing-page convention and shares the same canonical URL.
+  if (
+    routePath === 'index' ||
+    routePath === '_index' ||
+    routePath.endsWith('/index') ||
+    routePath.endsWith('/_index')
+  ) {
+    routePath = routePath.replace(/_?index$/, '')
+  }
+
+  // Ensure leading slash
+  if (!routePath.startsWith('/')) {
+    routePath = '/' + routePath
+  }
+
+  // Remove trailing slash (except for root '/')
+  if (routePath.length > 1 && routePath.endsWith('/')) {
+    routePath = routePath.slice(0, -1)
+  }
+
+  return routePath
+}
+
+/**
+ * Strips HTML from a string, returning only the text content.
+ *
+ * Kept as a distinct name from {@link stripTags} because callers reach for this
+ * one when they want plain text for an index or an excerpt, where collapsing
+ * whitespace is part of the job.
+ */
+export function stripHtmlTags(html: string): string {
+  return stripTags(html)
+}
+
+/**
+ * Capitalizes the first letter of a given string.
+ * Used primarily for generating default group titles.
+ *
+ * @param str - The string to capitalize
+ * @returns The capitalized string
+ */
+export function capitalize(str: string): string {
+  return str.charAt(0).toUpperCase() + str.slice(1)
+}
+
+/**
+ * Retrieves the correct translation from a value that can be either
+ * a simple string or a map of locale-specific strings.
+ * Node-side version for SSG and config resolution.
+ *
+ * @param value - The text to translate
+ * @param locale - The current active locale (e.g., 'en', 'es')
+ * @returns The translated string
+ */
+export function getTranslated(
+  value: string | Record<string, string> | undefined,
+  locale?: string,
+): string {
+  if (!value) return ''
+  if (typeof value === 'string') return value
+
+  if (locale && value[locale]) {
+    return value[locale]
+  }
+
+  // Fallback: Use the first available translation or an empty string
+  const firstValue = Object.values(value)[0]
+  return firstValue || ''
+}
+/**
+ * Sanitizes a filename or path component by removing dangerous characters.
+ * Prevents multiple dots to avoid path traversal tricks.
+ *
+ * @param name - The name to sanitize
+ * @returns The sanitized name
+ */
+export function sanitizeFilename(name: string): string {
+  return name
+    .replace(/[^a-zA-Z0-9\-_/.]/g, '') // Remove non-whitelisted characters
+    .split('/')
+    .filter((p) => p !== '..' && p !== '.') // Remove traversal and current dir indicators
+    .map((p) => p.replace(/\.\.+/g, '.')) // Prevent multiple dots in segments
+    .join('/')
+}
+
+/**
+ * Logs a security violation with relevant metadata.
+ * Redacts absolute paths to prevent information leakage.
+ */
+export function logSecurityEvent(
+  type: string,
+  message: string,
+  details: Record<string, unknown> = {},
+): void {
+  const timestamp = new Date().toISOString()
+  const redactedDetails = { ...details }
+
+  // Simple redaction logic for potential system paths
+  for (const key in redactedDetails) {
+    if (
+      typeof redactedDetails[key] === 'string' &&
+      redactedDetails[key].includes(':')
+    ) {
+      // Very basic redaction: just keep the filename part if it looks like a path
+      redactedDetails[key] =
+        redactedDetails[key].split(/[\\/]/).pop() || redactedDetails[key]
+    }
+  }
+
+  error(
+    `[SECURITY][${timestamp}] TYPE: ${type} | MESSAGE: ${message} | DETAILS: ${JSON.stringify(
+      redactedDetails,
+    )}`,
+  )
+}
+
+/**
+ * Retrieves the global cache configuration from environment variables.
+ * Centralizes documented variables like BOLTDOCS_CACHE_DIR and BOLTDOCS_NO_CACHE.
+ */
+export function getCacheConfig() {
+  const isDev = process.env.NODE_ENV !== 'production'
+  // Compression env var wins over the dev default so test setups (and users
+  // who opt into compression in dev) get the behavior they asked for.
+  const compress =
+    process.env.BOLTDOCS_CACHE_COMPRESS !== undefined
+      ? process.env.BOLTDOCS_CACHE_COMPRESS !== '0'
+      : !isDev
+  return {
+    dir: process.env.BOLTDOCS_CACHE_DIR || '.boltdocs/cache',
+    noCache: process.env.BOLTDOCS_NO_CACHE === '1',
+    lruLimit: parseInt(process.env.BOLTDOCS_CACHE_LRU_LIMIT || '2000', 10),
+    lruTTL: parseInt(process.env.BOLTDOCS_CACHE_LRU_TTL || '14400000', 10), // Default 4 hours
+    compress,
+  }
+}

@@ -4,6 +4,8 @@ import mermaidPlugin from '@bdocs/plugin-mermaid'
 import mathPlugin from '@bdocs/plugin-math'
 import llmsTextPlugin from '@bdocs/plugin-llms-text'
 import rssPlugin from '@bdocs/plugin-rss'
+import searchPlugin from '@bdocs/plugin-search'
+import seoPlugin from '@bdocs/plugin-seo'
 import { contributorsPlugin, lastUpdatedPlugin } from '@bdocs/plugin-git-meta'
 import tailwindcssPlugin from '@bdocs/plugin-tailwindcss'
 // import askAiPlugin from '@bdocs/plugin-ask-ai'
@@ -40,6 +42,8 @@ export default defineConfig({
     mathPlugin(),
     llmsTextPlugin(),
     rssPlugin(),
+    searchPlugin(),
+    seoPlugin(),
     // askAiPlugin({
     //   autoInject: true,
     //   devMode: true,
@@ -79,6 +83,18 @@ export default defineConfig({
     }),
   ],
   siteUrl: 'https://boltdocs.vercel.app/',
+  security: {
+    // Reviewed local child-process use, all from trusted first-party plugins:
+    //  - mermaid spawns the current Node binary with its own render worker.
+    //  - git-meta uses execFile("git") to read local history for contributor
+    //    and last-updated metadata.
+    // Every other audit finding still blocks build and dev.
+    auditAllowWarnings: [
+      'boltdocs-plugin-mermaid',
+      'boltdocs-plugin-contributors',
+      'boltdocs-plugin-last-updated',
+    ],
+  },
   experimental: {
     // View Transitions are kept off for the official docs — the default layout
     // and navigation should behave identically for every visitor.
@@ -86,10 +102,10 @@ export default defineConfig({
       enabled: false,
       types: ['page'],
     },
-    // File routing maps literal files in pages-external/ to external routes
-    // (e.g. roadmap.mdx → /roadmap). Auxiliary components live in the
-    // underscore-prefixed _sections/ folder so they are not treated as routes.
-    fileRouting: true,
+    // SPEC §2.5/§2.6: experimental flags stay off in the production docs so
+    // every visitor gets the same behavior. The dev server keeps it on because
+    // the HMR end-to-end tests create a temporary route under pages-external/.
+    fileRouting: process.env.NODE_ENV !== 'production',
   },
   seo: {
     indexing: 'all',
@@ -110,16 +126,11 @@ export default defineConfig({
       en: 'Building documentation for your project has never been easier. Create beautiful, highly customizable, and extremely fast sites out of the box.',
       es: 'Crear documentación para tu proyecto nunca ha sido tan fácil. Genera sitios hermosos, altamente personalizables y extremadamente rápidos desde el primer momento.',
     },
+    // Prism-based highlighting (default engine). Colors are controlled by the
+    // theme's --bdocs-code-* tokens in code-block styles, so sites can retheme
+    // without changing the highlighter.
     codeHighlighting: {
-      engine: 'shiki',
-      theme: 'github-dark',
-      options: {
-        // github-dark comments (#6A737D) fail WCAG AA (4.5:1) on our code
-        // background; lift them to the theme's fg.subtle tone.
-        colorReplacements: {
-          '#6A737D': '#8b949e',
-        },
-      },
+      engine: 'highlight',
     },
     favicon: '/light.svg',
     logo: {
@@ -132,7 +143,7 @@ export default defineConfig({
       { id: 'integrations', text: { en: 'Integrations', es: 'Integraciones' } },
       { id: 'api', text: 'API' },
       { id: 'plugins', text: { en: 'Plugins', es: 'Plugins' } },
-      { id: 'components', text: { en: 'Components', es: 'Componentes' } },
+      { id: 'theme', text: { en: 'Theme', es: 'Tema' } },
       { id: 'releases', text: { en: 'Releases', es: 'Lanzamientos' } },
     ],
     navbar: [

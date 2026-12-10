@@ -60,7 +60,7 @@ export const translations = {
 
     // Banner
     bannerNewVersion:
-      'How Boltdocs uses Zig — the native parser and the WASM critical-CSS engine explained',
+      'Boltdocs 4.0 is out — a leaner ESM-only core, the UI in @bdocs/theme-neutral, @bdocs/runtime and @bdocs/primitives, search and SEO as plugins, boltdocs migrate for 3.x sites, and much smaller Zig binaries',
     bannerReadPost: 'Read post',
   },
   es: {
@@ -125,7 +125,7 @@ export const translations = {
 
     // Banner
     bannerNewVersion:
-      'Cómo usa Boltdocs Zig — el parser nativo y el motor de CSS crítico en WASM, explicados',
+      '¡Boltdocs 4.0 ya está aquí — un núcleo ESM más ligero, la UI en @bdocs/theme-neutral, @bdocs/runtime y @bdocs/primitives, búsqueda y SEO como plugins, boltdocs migrate para sitios 3.x y binarios Zig mucho más pequeños!',
     bannerReadPost: 'Leer publicación',
   },
 } as const

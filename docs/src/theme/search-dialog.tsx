@@ -1,9 +1,10 @@
 import { Search, X } from 'lucide-react'
-import { useSearch } from 'boltdocs/client'
-import { SearchDialog as SearchDialogPrimitive } from 'boltdocs/primitives'
-import { Navbar } from 'boltdocs/primitives'
-import { ErrorBoundary } from 'boltdocs/client'
-import type { ComponentRoute } from 'boltdocs/client'
+
+import { SearchDialog as SearchDialogPrimitive } from '@bdocs/ui-base/composition'
+import { Navbar } from '@bdocs/ui-base/composition'
+import { ErrorBoundary } from '@bdocs/theme-neutral'
+import { useSearch } from '@bdocs/runtime'
+import type { ComponentRoute } from '@bdocs/runtime'
 
 interface SearchResult {
   id: string

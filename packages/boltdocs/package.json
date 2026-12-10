@@ -1,0 +1,118 @@
+{
+  "name": "boltdocs",
+  "version": "4.0.0",
+  "description": "A lightweight documentation generator for React projects.",
+  "main": "dist/node/index.mjs",
+  "module": "dist/node/index.mjs",
+  "types": "dist/node/index.d.ts",
+  "bin": {
+    "boltdocs": "bin/boltdocs.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/node/index.d.ts",
+      "default": "./dist/node/index.mjs"
+    },
+    "./node/cache": {
+      "types": "./dist/node/cache.d.ts",
+      "default": "./dist/node/cache.mjs"
+    },
+    "./node/highlight": {
+      "types": "./dist/node/highlight.d.ts",
+      "default": "./dist/node/highlight.mjs"
+    },
+    "./node/search": {
+      "types": "./dist/node/search/registry.d.ts",
+      "default": "./dist/node/search/registry.mjs"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "default": "./dist/server/index.mjs"
+    },
+    "./ssg": {
+      "types": "./dist/ssg/index.d.ts",
+      "default": "./dist/ssg/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "bin",
+    "src/shared"
+  ],
+  "scripts": {
+    "build": "tsdown --config-loader unrun",
+    "dev": "tsdown --watch --config-loader unrun",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "pnpm exec biome format --write",
+    "lint": "pnpm exec biome lint --write",
+    "check": "pnpm exec biome check --write"
+  },
+  "keywords": [
+    "docs",
+    "documentation",
+    "static site generator",
+    "ssg",
+    "markdown",
+    "mdx",
+    "react",
+    "vite",
+    "typescript"
+  ],
+  "author": "Jesus Alcala",
+  "license": "MIT",
+  "dependencies": {
+    "@bdocs/contracts": "workspace:*",
+    "@bdocs/dui": "^0.6.0",
+    "@bdocs/parser": "workspace:*",
+    "@bdocs/processor-satteri": "workspace:*",
+    "@bdocs/ssg": "workspace:*",
+    "@bdocs/unist-utils": "workspace:*",
+    "@bdocs/highlight": "workspace:*",
+    "cac": "7.0.0",
+    "dompurify": "^3.3.3",
+    "fastest-levenshtein": "^1.0.16",
+    "fdir": "^6.5.0",
+    "github-slugger": "2.0.0",
+    "jiti": "^2.7.0",
+    "lru-cache": "^11.3.6",
+    "picomatch": "^4.0.4",
+    "semver": "^7.7.4",
+    "vite": "8.3.5",
+    "zod": "4.6.6"
+  },
+  "packageManager": "pnpm@10.30.2",
+  "devDependencies": {
+    "@netlify/functions": "^5.3.0",
+    "@testing-library/jest-dom": "^6.6.0",
+    "@testing-library/react": "^16.0.0",
+    "@types/aws-lambda": "^8.10.161",
+    "@types/node": "22.12.0",
+    "@types/picomatch": "^4.0.3",
+    "@types/react": "19.0.0",
+    "@types/react-dom": "19.0.0",
+    "@types/semver": "7.7.1",
+    "@vercel/node": "^5.8.12",
+    "jsdom": "^24.1.0",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-router-dom": "^7.0.0",
+    "tsdown": "0.21.7",
+    "tsdown-config": "workspace:*",
+    "typescript": "5.9.3",
+    "vitest": "^3.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bolt-docs/boltdocs.git",
+    "directory": "packages/boltdocs"
+  }
+}

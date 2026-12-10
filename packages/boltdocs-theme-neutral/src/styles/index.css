@@ -1,0 +1,2 @@
+/* The reusable UI layer now owns the stylesheet. */
+@import "@bdocs/ui-base/css";

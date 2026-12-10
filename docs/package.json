@@ -9,7 +9,7 @@
     "build": "boltdocs build && node scripts/prepare-deployment-dist.mjs",
     "preview": "boltdocs preview",
     "doctor": "boltdocs doctor",
-    "generate-changelog": "boltdocs generate-changelog ../packages/core/CHANGELOG.md"
+    "generate-changelog": "boltdocs generate-changelog ../packages/boltdocs/CHANGELOG.md"
   },
   "dependencies": {
     "@bdocs/plugin-git-meta": "workspace:*",
@@ -17,7 +17,14 @@
     "@bdocs/plugin-math": "workspace:*",
     "@bdocs/plugin-mermaid": "workspace:*",
     "@bdocs/plugin-rss": "workspace:*",
+    "@bdocs/plugin-search": "workspace:*",
+    "@bdocs/plugin-seo": "workspace:*",
     "@bdocs/plugin-tailwindcss": "workspace:*",
+    "@bdocs/runtime": "workspace:*",
+    "@bdocs/react-binding": "workspace:*",
+    "@bdocs/theme-neutral": "workspace:*",
+    "@bdocs/ui-base": "workspace:*",
+    "@bdocs/primitives": "workspace:*",
     "@bdocs/unist-utils": "workspace:*",
     "chart.js": "^4.5.1",
     "gsap": "^3.15.0",
@@ -33,7 +40,9 @@
     "three": "^0.185.1"
   },
   "devDependencies": {
+    "@bdocs/plugin-search": "workspace:*",
     "@tailwindcss/vite": "^4.3.0",
+    "@types/node": "22.0.0",
     "@types/react": "19.0.0",
     "@types/react-dom": "19.0.0",
     "@vitejs/plugin-react": "^6.0.1",

@@ -1,11 +1,12 @@
 {
+  "extends": "./tsconfig.base.json",
   "files": [],
   "references": [
     {
       "path": "./docs"
     },
     {
-      "path": "./packages/core"
+      "path": "./packages/boltdocs"
     }
   ]
 }

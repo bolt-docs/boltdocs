@@ -6,7 +6,7 @@ import {
   CheckCircle2,
   LoaderCircle,
 } from 'lucide-react'
-import { cn } from 'boltdocs/client'
+import { cn } from '@bdocs/theme-neutral'
 import { Section } from '@/theme/section'
 
 type RoadmapItem = {
@@ -35,10 +35,11 @@ const ROADMAP: RoadmapItem[] = [
       'Content-addressed page cache. A single page edit recompiles and re-renders one route instead of the whole site.',
     status: 'shipped',
   },
+  // Shipped in 4.0
   {
     title: 'Shared contracts',
     description:
-      '@bdocs/contracts publishes the framework-neutral route, plugin, lifecycle, and configuration contracts used by 4.0.',
+      '@bdocs/contracts publishes the framework-neutral route, plugin, lifecycle, and configuration contracts 4.0 is built on.',
     status: 'shipped',
   },
   {
@@ -47,7 +48,12 @@ const ROADMAP: RoadmapItem[] = [
       'Last-updated dates and contributor lists derived from git history, with a customizable footer.',
     status: 'shipped',
   },
-  // Shipped on 4.0 branch
+  {
+    title: 'The UI layer is a package',
+    description:
+      'The engine no longer ships the theme: `boltdocs/client` is gone, the theme is a package the site installs, and `boltdocs migrate` rewrites the imports.',
+    status: 'shipped',
+  },
   {
     title: '4.0 migration slices 1–7',
     description:
@@ -79,7 +85,7 @@ const ROADMAP: RoadmapItem[] = [
     status: 'shipped',
   },
   {
-    title: 'Boltdocs migrate (3.x → 4.0)',
+    title: 'Boltdocs migrate — 3.x to 4.0',
     description:
       'Codemods and diagnostics for supported 3.x→4.0 paths (imports/subpaths/reset, manifest/plugins, search/SEO, custom entry site bridge) with EN/ES upgrade docs.',
     status: 'shipped',
@@ -343,11 +349,10 @@ export default function RoadmapPage() {
             What&apos;s coming next
           </h1>
           <p className="mx-auto mt-3 text-sm text-paragraph md:text-base">
-            Boltdocs 3.4 is the stable line: redirects, incremental builds,
-            accessible View Transitions, and the shared contract layer. On the
-            4.0 branch, migration slices 1–7, a completely CSS-agnostic core,
-            and popular CSS plugins (Tailwind, Sass, UnoCSS, Lightning CSS) are
-            complete, with release-gate sign-off measurements still pending.
+            Boltdocs 4.0 is the current release: an ESM-only core on Vite 8.3,
+            the UI in @bdocs/theme-neutral, @bdocs/runtime and
+            @bdocs/primitives, and a boltdocs migrate command for 3.x sites.
+            Below is what has shipped and what is still planned.
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-paragraph">
             <span className="inline-flex items-center gap-1.5">

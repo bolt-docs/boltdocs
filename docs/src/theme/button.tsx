@@ -1,6 +1,6 @@
-import { Button as ButtonPrimitive } from 'boltdocs/primitives'
-import type { ButtonProps as PrimitiveButtonProps } from 'boltdocs/primitives'
-import { cn } from 'boltdocs/client'
+import { Button as ButtonPrimitive } from '@bdocs/ui-base/composition'
+import type { ButtonProps as PrimitiveButtonProps } from '@bdocs/ui-base/composition'
+import { cn } from '@bdocs/theme-neutral'
 
 export type ButtonVariant =
   | 'primary'

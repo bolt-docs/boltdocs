@@ -1,0 +1,45 @@
+{
+  "name": "@bdocs/plugin-rss",
+  "version": "3.0.0",
+  "description": "RSS/Atom feed generator plugin for Boltdocs",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/node/index.d.mts",
+      "import": "./dist/node/index.mjs"
+    }
+  },
+  "scripts": {
+    "build": "tsdown --config-loader unrun",
+    "dev": "tsdown --watch --config-loader unrun",
+    "test": "vitest run"
+  },
+  "packageManager": "pnpm@10.30.2",
+  "author": "Jesus Alcala",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@bdocs/contracts": "workspace:*",
+    "zod": "^4.6.6"
+  },
+  "peerDependencies": {
+    "boltdocs": "workspace:^"
+  },
+  "devDependencies": {
+    "@types/node": "22.12.0",
+    "boltdocs": "workspace:^",
+    "tsdown": "^0.21.7",
+    "tsdown-config": "workspace:*",
+    "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bolt-docs/boltdocs.git",
+    "directory": "packages/boltdocs-plugin-rss"
+  }
+}

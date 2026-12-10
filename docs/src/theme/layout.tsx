@@ -1,15 +1,15 @@
 import type { ReactNode } from 'react'
-import { DocsLayout as DocsLayoutPrimitive } from 'boltdocs/primitives'
+import { DocsLayout as DocsLayoutPrimitive } from '@bdocs/ui-base/composition'
 import { Navbar } from '@/theme/navbar'
 import { Sidebar } from '@/theme/sidebar'
-import { ErrorBoundary } from 'boltdocs/client'
+import { ErrorBoundary } from '@bdocs/theme-neutral'
 import { CopyMarkdown } from '@/theme/copy-markdown'
 import { OnThisPage } from '@/theme/on-this-page'
 import { Feedback } from '@/theme/feedback'
-import { useRoutes } from 'boltdocs/client'
-import { useConfig } from 'boltdocs/client'
-import { Outlet } from 'boltdocs/client'
+
+import { Outlet } from '@bdocs/runtime'
 import { PageNav } from '@/theme/page-nav'
+import { useRoutes, useConfig } from '@bdocs/runtime'
 
 function DocsThemeLayout({ children }: { children?: ReactNode }) {
   const { routes: filteredRoutes, currentRoute, isCollectionPage } = useRoutes()

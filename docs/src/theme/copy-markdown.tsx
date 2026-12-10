@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { Button } from '@/theme/button'
-import { cn, useCopyMarkdown } from 'boltdocs/client'
-import type { ComponentRoute } from 'boltdocs/client'
-import fetchPageSource from 'virtual:boltdocs-page-source'
+import { cn, useCopyMarkdown } from '@bdocs/theme-neutral'
+import type { ComponentRoute } from '@bdocs/runtime'
+import { getPageSourceFetcher } from '@bdocs/runtime'
 
 export interface CopyMarkdownProps {
   content?: string
@@ -15,10 +15,11 @@ export interface CopyMarkdownProps {
 // One fetch per session: every docs page renders a CopyMarkdown button.
 let pageSourcePromise: Promise<Record<string, string>> | null = null
 function getPageSource(): Promise<Record<string, string>> {
-  if (!pageSourcePromise) {
-    pageSourcePromise = fetchPageSource().catch(() => ({}))
-  }
-  return pageSourcePromise
+  const pending = pageSourcePromise
+  if (pending) return pending
+  const fetched = getPageSourceFetcher()().catch(() => ({}))
+  pageSourcePromise = fetched
+  return fetched
 }
 
 export function CopyMarkdown({
@@ -36,7 +37,7 @@ export function CopyMarkdown({
   const current =
     rawState.path === routePath && routePath
       ? rawState
-      : { path: routePath || '', resolved: false }
+      : { path: routePath || '', resolved: false, value: undefined }
 
   useEffect(() => {
     if (mdxRaw || content || !routePath) return
