@@ -22,7 +22,7 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vercel/node": "^3.2.0",
-    "boltdocs": "latest",
+    "boltdocs": "next",
     "tailwindcss": "^4.3.0",
     "typescript": "^5.0.0",
     "@bdocs/plugin-tailwindcss": "^1.0.0"

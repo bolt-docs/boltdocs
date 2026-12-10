@@ -12,6 +12,8 @@
 ### Patch Changes
 
 - Every package type checks.
+- Drop the four unused required `@shikijs/*` peer dependencies; highlighting runs through the built-in Prism engine.
+- Add `license`, `repository` and `publishConfig` metadata so the plugin audit no longer reports false provenance findings.
 - A code block keeps its own fence title, whichever page was compiled first.
 - Add a real Sätteri fidelity test covering the four constructs named in SPEC §2.4: fenced code blocks, inline HTML, GFM tables and custom components.
 - The engine depends on nothing but the contracts.

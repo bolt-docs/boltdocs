@@ -1,0 +1,101 @@
+name: Release (next)
+
+# Publishes the 4.0 line to npm under the `next` dist-tag. This is a preview
+# channel: versions are not bumped and `latest` is never touched here. Promote
+# the tested `next` version to `latest` only after an explicit decision —
+# see RELEASING.md.
+on:
+  # Publishing is an explicit decision, never a side effect of a push.
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run the full pipeline but only preview the publish'
+        type: boolean
+        default: true
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  release-next:
+    name: Release to next
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      # One Zig toolchain, pinned to the version the repo actually requires.
+      - name: Setup Zig
+        uses: mlugg/setup-zig@v2
+        with:
+          version: '0.17.0'
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Tests
+        run: pnpm test:all
+
+      - name: Typecheck
+        run: pnpm turbo typecheck
+
+      - name: Check import boundaries
+        run: pnpm run check:boundaries
+
+      - name: Check publishable dependencies
+        run: pnpm check:publishable
+
+      - name: Build parser WASM
+        run: pnpm --filter @bdocs/parser build:wasm
+
+      - name: Security Audit
+        run: pnpm audit --audit-level moderate
+
+      - name: Build packages
+        run: pnpm run build
+
+      - name: Plugin security audit
+        run: pnpm -C docs exec boltdocs audit
+
+      # SPEC §2.2: every mode is measured and the threshold is enforced even
+      # when the runner differs from the machine that recorded the baseline.
+      - name: Benchmark regressions
+        run: |
+          pnpm run benchmark:fixture -- --runs 3
+          pnpm run benchmark:fixture:gate -- --allow-machine-mismatch
+          pnpm run benchmark:dev -- --runs 3
+          pnpm run benchmark:dev:gate -- --allow-machine-mismatch
+          pnpm run benchmark:incremental -- --runs 3
+          pnpm run benchmark:incremental:gate -- --allow-machine-mismatch
+
+      - name: Core production footprint
+        run: pnpm run benchmark:core
+
+      - name: Authenticate to npm
+        run: |
+          echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > "$HOME/.npmrc"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish (or preview) on the next channel
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            pnpm release:next:dry
+          else
+            pnpm release:next
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

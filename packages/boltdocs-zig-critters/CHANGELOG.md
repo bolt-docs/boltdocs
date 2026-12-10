@@ -6,6 +6,8 @@
 
 - The critical-CSS extractor asks the page before it walks the elements.
 - The critical-CSS extractor parses the stylesheet once.
+- This version is now published: `@bdocs/ssg` can finally offer the optional fast path on npm instead of pointing at a package that did not exist.
+- Add a README and `license`, `repository` and `publishConfig` metadata so the plugin audit no longer reports false provenance findings.
 
 ## 0.2.3
 

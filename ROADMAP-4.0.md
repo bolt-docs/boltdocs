@@ -2,7 +2,7 @@
 
 This document defines the migration strategy from the 3.x line to Boltdocs 4.0. The goal is not only a major version bump: we are separating the framework contracts, Node build engine, browser runtime, SSG pipeline, and optional integrations so Boltdocs can evolve without a monolithic core and so edited builds can invalidate only the work that actually changed.
 
-The public-facing summary is published at the [Boltdocs 4.0 migration roadmap](/docs/releases/v4.0-roadmap).
+The public-facing summary is the [roadmap page](/roadmap), which lists what has shipped and what is still planned.
 
 ## Release strategy
 
@@ -671,7 +671,8 @@ preexisting.
   "the result is verified".
 - Slice 3 is not a substitute for slice 7. An installable theme with a token API
   and no migration guide for the imports it replaces is half of what a breaking
-  release owes its users. **Still open** — slice 7 is Planned.
+  release owes its users. Slice 7 delivered that guide in EN and ES; see
+  "Status of slice 7" below.
 
 ### Status of slice 6
 
@@ -721,10 +722,13 @@ after `pnpm install` and `pnpm run build` (**B:0**, 30 tasks). Verification:
   **17295 ms** (2026-10-23, Node v26.10.0, same CPU/core/memory class)
 - Gate tooling: `pnpm benchmark:gate` / `scripts/benchmarks/gate.ts` (default
   threshold 10%). Measured cold sample (20.68 s) is **+19.6%** vs committed
-  baseline on a newer Node/runtime and 1-run sample; gate result recorded as a
-  regression against that baseline on this environment (performance evidence is
-  captured; the release target should be re-baselined/validated on the agreed
-  reference environment before cutting).
+  baseline on a newer Node/runtime and 1-run sample; the regression is recorded
+  here rather than hidden. The gate now enforces the threshold on every run,
+  including cross-machine runs that pass `--allow-machine-mismatch` (previously
+  those skipped the comparison entirely). Re-baselining is a deliberate action
+  on the agreed reference environment, not part of publishing the `next`
+  preview; final GA must either hold the gate against the committed baseline or
+  record an approved new baseline with its measurement.
 
 #### Docs site (260 HTML pages) — `scripts/benchmarks/run-baseline.ts --runs 1`
 

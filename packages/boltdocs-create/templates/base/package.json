@@ -21,7 +21,7 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vercel/node": "^3.2.0",
-    "boltdocs": "latest",
+    "boltdocs": "next",
     "typescript": "^5.0.0"
   },
   "pnpm": {

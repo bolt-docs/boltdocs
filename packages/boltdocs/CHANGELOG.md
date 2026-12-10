@@ -16,7 +16,7 @@
 - Replace `react-aria-components` with `@bdocs/primitives`.
 - Finish search: the `search:index` hook works, and two real engines ship.
 - Move search document generation into `@bdocs/plugin-search`, and drop `flexsearch` from the core.
-- Move the vendored Shiki grammars and themes into `@bdocs/grammars`. The core tarball drops from **2.93 MB to 0.35 MB**.
+- Drop the vendored Shiki grammars and themes entirely (the `@bdocs/grammars` package was never published and is removed in 4.0). The core tarball drops from **2.93 MB to 0.35 MB**.
 - The engine depends on nothing but the contracts.
 - The engine ships no stylesheet. The reset is the theme's.
 - Renames the theme's style-neutral layer from `primitives` to `composition`, removes two dead files, and collapses four package aliases into one boundary each.
@@ -27,7 +27,7 @@
 - Extend `boltdocs migrate` so it can import Docusaurus and Starlight (Astro) documentation sites in addition to upgrading Boltdocs 3.x projects.
 - Fixed a critical compatibility bug: the engine read the **monorepo root** package version (1.11.0) instead of its own (3.4.1) when checking plugin ranges.
 - The production build stops loading a browser it never renders in.
-- The syntax highlighter uses the Oniguruma engine by default.
+- The shipped default highlighter is the dependency-free Prism engine (`@bdocs/highlight`); no grammar bundle or WASM ships with the core.
 - Vite 8.3.5, and only Vite 8.3.
 
 ### Patch Changes
@@ -39,8 +39,8 @@
 - Add first-party git metadata plugins and wire the documented `routes:resolved` hook.
 - Make image optimization opt-in instead of mandatory The image optimizer was imported at the top of the plugin module and injected unconditionally, which made image processing a requirement for every project.
 - Stop the plugin lifecycle from loading the build pipeline.
-- The highlighter's default engine is Oniguruma, and the JavaScript engine is gone from the default path.
-- Support every documented Shiki code theme, and drop 1.8 MB from the install.
+- The highlighter's shipped default is Prism, so the runtime path loads neither Oniguruma nor a TextMate grammar.
+- Every documented code theme renders through the built-in Prism tokenizer; the vendored Shiki data was dropped from the install.
 - Align the docs and benchmark tooling with SPEC.md:
 - The benchmark gate has a baseline, and knows what it measured.
 - The engine's stylesheet no longer assumes a CSS framework.
@@ -48,6 +48,18 @@
 - `@bdocs/theme-neutral` ships native CSS, and the core no longer advertises a stylesheet it never built.
 - Converts the layout chrome to native CSS, with a visual harness that proves the UI did not change.
 - Ship 11.7 MB fewer installed packages by depending on the Shiki packages actually used.
+
+### Post-4.0 audit fixes (included in 4.0.0)
+
+- Drop `@bdocs/grammars` and the four unused required `@shikijs/*` peer deps from the engine — roughly 3 MB of install weight for code nothing imports.
+- `await` async remark transformers instead of silently dropping them, and warn when a transformer throws.
+- Wire the six omitted suites into `test:all`, add a real smoke test for `@bdocs/react-binding`, and add test/typecheck/boundary gates plus regression gates for cold, warm and incremental builds to the release workflow.
+- Fix the pre-commit hook so markdownlint no longer runs on generated CHANGELOGs.
+- Add `license`, `repository` and `publishConfig` to publishable manifests so the plugin audit no longer reports false provenance findings.
+- Correct the docs and agent references that still described Shiki as the built-in highlighting engine; it is now Prism (`@bdocs/highlight`).
+- Add `check:publishable`, which fails when a published package depends on a private or missing workspace package.
+- Give every docs page a single H1, add the missing Spanish release notes, release index and redirects guide, and shorten 12 blog titles that exceeded the metadata limit.
+- Document the experimental-to-stable graduation criteria and the major-upgrade / end-of-life security-window policy in EN and ES.
 
 ## 3.4.1
 

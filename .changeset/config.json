@@ -10,7 +10,7 @@
   "fixed": [],
   "linked": [],
   "access": "public",
-  "baseBranch": "4.0",
+  "baseBranch": "main",
   "updateInternalDependencies": "patch",
   "ignore": ["docs"],
   "___experimentalUnsafeOptions_WILL_CHANGE_IN_PATCH": {

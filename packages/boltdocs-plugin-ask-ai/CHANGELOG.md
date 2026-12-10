@@ -8,6 +8,8 @@
 
 ### Patch Changes
 
+- Align with zod 4: the only v3-specific call site now uses the version-neutral `'custom'` issue code.
+- Add `license`, `repository` and `publishConfig` metadata so the plugin audit no longer reports false provenance findings.
 - The engine no longer ships the UI layer.
 - Every package type checks.
 - Fixed a critical compatibility bug: the engine read the **monorepo root** package version (1.11.0) instead of its own (3.4.1) when checking plugin ranges.

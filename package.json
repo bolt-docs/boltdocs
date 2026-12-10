@@ -6,6 +6,8 @@
     "build:core": "pnpm --filter boltdocs build",
     "build": "turbo run build",
     "release": "pnpm build && pnpm changeset publish",
+    "release:next": "node scripts/release-next.mjs",
+    "release:next:dry": "node scripts/release-next.mjs --dry-run",
     "version-packages": "changeset version",
     "audit": "pnpm audit",
     "test": "pnpm test:all",

@@ -9,6 +9,9 @@
 ### Patch Changes
 
 - Every package type checks.
+- Align `@bdocs/dui` with `^0.6.0` so runtime configuration is shared.
+- `@bdocs/zig-critters` is optional rather than a required dependency, matching the existing fallback to Beasties or disabled critical CSS.
+- Add `license`, `repository` and `publishConfig` metadata so the plugin audit no longer reports false provenance findings.
 
 ## 0.5.0
 

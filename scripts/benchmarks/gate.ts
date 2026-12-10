@@ -15,7 +15,7 @@
  *   tsx scripts/benchmarks/gate.ts --threshold 15     # allow up to 15% regression
  *   tsx scripts/benchmarks/gate.ts --out <dir>        # where to look for cold-build profiles
  *   tsx scripts/benchmarks/gate.ts --baseline <path>  # custom baseline file
- *   tsx scripts/benchmarks/gate.ts --allow-machine-mismatch  # acknowledge a cross-machine run
+ *   tsx scripts/benchmarks/gate.ts --allow-machine-mismatch  # acknowledge a cross-machine run (threshold still enforced)
  *   tsx scripts/benchmarks/gate.ts --fixture      # SPEC §2.2: 100-page MDX fixture baseline
  */
 
@@ -185,9 +185,10 @@ function main(): void {
     return
   }
 
-  // A comparison across machines measures the machines. The gate says so
-  // rather than failing on hardware, and a reader knows the number it printed
-  // is not the number the baseline holds.
+  // A cross-machine comparison is noisier, but it must never bypass the
+  // threshold: an explicit `--allow-machine-mismatch` acknowledges the
+  // hardware difference and still runs the gate. Silently returning here made
+  // CI pass even when a build regressed far beyond the allowed limit.
   if (!isComparable(baseline.machine, machine)) {
     console.log(`[gate] Current ${opts.mode} build : ${fmt(currentMs)}`)
     console.log(
@@ -196,18 +197,18 @@ function main(): void {
         `(${baseline.machine?.cores ?? '?'} cores), this run is on ` +
         `${machine.cpu} (${machine.cores} cores)`,
     )
-    console.log(
-      '\n[gate] NOT COMPARED: the baseline was measured on a different machine.\n' +
-        '       Write a baseline for this machine with `--write`, or acknowledge\n' +
-        '       the cross-machine run with `--allow-machine-mismatch`.',
-    )
     if (!opts.allowMachineMismatch) {
       console.error(
-        '[gate] REJECTED: an incomparable run cannot satisfy SPEC §2.2 silently.',
+        '\n[gate] REJECTED: the baseline was measured on a different machine.\n' +
+          '       Write a baseline for this machine with `--write`, or acknowledge\n' +
+          '       the cross-machine run with `--allow-machine-mismatch`.',
       )
       process.exit(1)
     }
-    return
+    console.warn(
+      '[gate] WARNING: cross-machine comparison — hardware differs, so part of ' +
+        'the delta may be the runner. The regression threshold is still enforced.',
+    )
   }
 
   const limit = baseline.medianTotalMs * (1 + opts.thresholdPct / 100)

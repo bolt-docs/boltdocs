@@ -16,7 +16,7 @@ const destination = path.join(packageDir, 'dist', 'bdocs-parser.wasm')
 
 const required = process.argv.includes('--require') || process.env.CI === 'true'
 const missing = () =>
-  `[bdocs-parser] WASM not found at ${source}. Run \`pnpm build:wasm\` with Zig 0.16.0.`
+  `[bdocs-parser] WASM not found at ${source}. Run \`pnpm build:wasm\` with Zig 0.17.0.`
 
 if (!fs.existsSync(source)) {
   if (required) {

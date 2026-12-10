@@ -39,7 +39,7 @@
     "zod": "^4.3.6"
   },
   "peerDependencies": {
-    "boltdocs": ">=3.3.0",
+    "boltdocs": "workspace:^",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "vite": "^8.3.0"
