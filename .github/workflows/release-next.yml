@@ -37,13 +37,21 @@ jobs:
         with:
           version: '0.17.0'
 
+      # The version comes from packageManager in package.json. Pinning it here
+      # too makes pnpm/action-setup@v4 fail with ERR_PNPM_BAD_PM_VERSION.
       - name: Install pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 10
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
+
+      # Tests import some workspace packages through their built `dist`
+      # (@bdocs/parser, @bdocs/unist-utils), so the build must precede them.
+      - name: Build parser WASM
+        run: pnpm --filter @bdocs/parser build:wasm
+
+      - name: Build packages
+        run: pnpm run build
 
       - name: Tests
         run: pnpm test:all
@@ -57,14 +65,8 @@ jobs:
       - name: Check publishable dependencies
         run: pnpm check:publishable
 
-      - name: Build parser WASM
-        run: pnpm --filter @bdocs/parser build:wasm
-
       - name: Security Audit
         run: pnpm audit --audit-level moderate
-
-      - name: Build packages
-        run: pnpm run build
 
       - name: Plugin security audit
         run: pnpm -C docs exec boltdocs audit
