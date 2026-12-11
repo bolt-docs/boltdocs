@@ -315,3 +315,17 @@ h2.font-black {
 .bdocs-page-nav__card:hover .bdocs-page-nav__label {
   color: var(--color-primary-400);
 }
+
+/* ── Navbar dropdown ───────────────────────────────────────────────────── */
+/* The 3.4 chevron is 20px (size-5); the theme renders 24px. */
+.bdocs-navbar__dropdown-trigger svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ── Navbar rule ───────────────────────────────────────────────────────── */
+/* The docs UI never outlines a surface: the active tab's indicator is the
+   only mark under the navigation row. */
+.bdocs-navbar {
+  border-bottom-width: 0;
+}
