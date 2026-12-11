@@ -74,3 +74,44 @@
 .bdocs-prose h2 {
   font-weight: 600;
 }
+
+/* ── Copy Markdown ──────────────────────────────────────────────────────── */
+/* The 3.4 pill was a light button: 12px text, 8x12 padding, a 10px radius. */
+.bdocs-copy-markdown__group {
+  border: 0;
+  border-radius: 0.625rem;
+  background-color: var(--color-body);
+}
+
+.bdocs-copy-markdown__button {
+  font-size: 0.75rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.625rem;
+  color: var(--color-main);
+}
+
+.bdocs-copy-markdown__button:hover {
+  background-color: color-mix(in oklab, var(--color-main) 8%, transparent);
+}
+
+.bdocs-copy-markdown__menu-trigger,
+.bdocs-copy-markdown__menu-button {
+  color: var(--color-main);
+}
+
+/* ── Tables ─────────────────────────────────────────────────────────────── */
+/* The 3.4 table had no frame, 12px/600 headers and 14px rows with 20px cells. */
+.bdocs-table {
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.bdocs-table__header {
+  font-size: 0.75rem;
+  padding: 1.25rem;
+}
+
+.bdocs-table__cell {
+  padding: 0.75rem 1.25rem;
+}
