@@ -1,5 +1,3 @@
-/* Geist and Geist Mono are self-hosted: see src/theme/fonts.css. */
-@import "./src/theme/fonts.css";
 @import url("https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css");
 
 @import "tailwindcss";
@@ -24,6 +22,8 @@
 @import "./src/theme/prose.css";
 /* React Bits MagicBento — Powerful Features bento grid styles */
 @import "./src/components/effects/magic-bento.css";
+/* Last: @font-face rules may not precede other @imports. */
+@import "./src/theme/fonts.css";
 
 /* 
   @source directive tells Tailwind to scan Boltdocs client components 
