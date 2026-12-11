@@ -1,6 +1,7 @@
 /* Shared motion for the marketing pages.
-   Everything here degrades to a static, readable page: no-JS renders the
-   final state and `prefers-reduced-motion` switches the motion off. */
+   One language for the whole site: content rises into place as it scrolls,
+   and nothing moves when the reader asked it not to.
+   No-JS renders the final state; `prefers-reduced-motion` switches motion off. */
 
 /* ── Hero entrance (CSS only, no hydration involved) ───────────────────── */
 .rise-in {
@@ -62,67 +63,54 @@
   }
 }
 
-/* ── Shine sweep on cards ────────────────────────────────────────────────── */
-.shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+/* ── Reading progress ───────────────────────────────────────────────────── */
+.scroll-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 60;
+  height: 2px;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
   background: linear-gradient(
-    110deg,
-    transparent 30%,
-    color-mix(in oklab, var(--color-body) 8%, transparent) 50%,
-    transparent 70%
+    90deg,
+    var(--color-primary-500),
+    var(--color-primary-300)
   );
-  transform: translateX(-100%);
-  transition: transform 0.9s ease;
   pointer-events: none;
 }
 
-.shine:hover::after {
-  transform: translateX(100%);
+/* ── Scroll hint under the hero ──────────────────────────────────────────── */
+.scroll-hint {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
 }
 
-/* ── Gradient ring that lights up on hover ───────────────────────────────── */
-.glow-ring {
-  position: relative;
-  isolation: isolate;
+.scroll-hint:hover {
+  color: var(--color-body);
 }
 
-.glow-ring::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    color-mix(in oklab, var(--color-primary-500) 70%, transparent),
-    transparent 40%,
-    transparent 60%,
-    color-mix(
-      in oklab,
-      var(--color-accent-500, var(--color-primary-300)) 60%,
-      transparent
-    )
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-  z-index: -1;
+.scroll-hint svg {
+  animation: scroll-hint 1.8s ease-in-out infinite;
 }
 
-.glow-ring:hover::before {
-  opacity: 1;
+@keyframes scroll-hint {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -134,7 +122,7 @@
     animation: none;
   }
 
-  .shine::after {
-    display: none;
+  .scroll-hint svg {
+    animation: none;
   }
 }

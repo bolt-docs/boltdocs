@@ -39,31 +39,29 @@ export const FeaturesGrid = () => {
   }))
 
   return (
-    <Section maxWidth="xl" className="relative max-md:pb-0">
+    <Section id="features" maxWidth="xl" className="relative max-md:pb-0">
       <Reveal>
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl text-center font-black tracking-tighter text-body">
+        <div className="mb-16 text-center">
+          <h2 className="text-center text-3xl font-black tracking-tighter text-body md:text-5xl">
             {t.featuresTitle}
           </h2>
-          <p className="max-w-2xl mx-auto text-lg leading-relaxed text-paragraph mt-2">
+          <p className="mx-auto mt-2 max-w-2xl text-lg leading-relaxed text-paragraph">
             {t.featuresDescription}
           </p>
         </div>
       </Reveal>
 
+      {/* The spotlight and the border glow are the whole effect on purpose:
+          a tilt plus magnetism plus particles on nine cards is noise. */}
       <MagicBento
         variant="featured"
         data={features}
         textAutoHide
-        enableStars
+        enableStars={false}
         enableSpotlight
         enableBorderGlow
-        clickEffect
-        enableMagnetism
-        spotlightRadius={200}
-        particleCount={12}
+        spotlightRadius={260}
         glowColor="61, 139, 250"
-        enableTilt
       />
     </Section>
   )

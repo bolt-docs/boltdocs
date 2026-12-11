@@ -9,6 +9,7 @@ export const translations = {
     heroGetStarted: 'Get Started',
     heroReadApi: 'Read the API',
     heroInstallLabel: 'Install',
+    heroScrollHint: 'Scroll to explore',
     heroStatLabels: [
       'Published packages',
       'Official plugins',
@@ -226,6 +227,7 @@ export const translations = {
     heroGetStarted: 'Comenzar',
     heroReadApi: 'Leer la API',
     heroInstallLabel: 'Instalar',
+    heroScrollHint: 'Desliza para explorar',
     heroStatLabels: [
       'Paquetes publicados',
       'Plugins oficiales',

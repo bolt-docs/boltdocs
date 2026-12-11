@@ -16,7 +16,7 @@ import {
   Vercel,
 } from '@/components/sections/icons-integrations'
 import { Section } from '@/theme'
-import { Marquee } from '@/components/animations'
+import { Marquee, Reveal } from '@/components/animations'
 import { PLUGIN_NAMES } from '@/data/site-facts'
 
 type Integration = { name: string; icon: ReactNode }
@@ -47,38 +47,44 @@ export const Integrations = () => {
   const t = useTranslations()
 
   return (
-    <Section maxWidth="xl">
-      <div className="mb-8">
-        <h2 className="text-center text-4xl font-extrabold tracking-tighter text-body">
-          {t.integrationsTitle}
-        </h2>
-      </div>
+    <Section maxWidth="xl" padding="sm">
+      <Reveal stagger>
+        <div>
+          <h2 className="text-center text-3xl font-extrabold tracking-tighter text-body md:text-4xl">
+            {t.integrationsTitle}
+          </h2>
+        </div>
+      </Reveal>
 
-      <Marquee duration={38} gap="3.5rem" className="mt-10">
+      <Marquee duration={42} gap="3.5rem" className="mt-10">
         {INTEGRATIONS.map((item) => (
           <div
             key={item.name}
             title={item.name}
-            className="flex items-center gap-2.5 opacity-70 transition-all duration-300 hover:opacity-100 hover:scale-110"
+            className="flex items-center gap-2.5 opacity-60 transition-all duration-300 hover:scale-110 hover:opacity-100"
           >
             <span>{item.icon}</span>
           </div>
         ))}
       </Marquee>
 
-      <p className="mt-12 mb-4 text-center text-xs font-mono uppercase tracking-[0.2em] text-muted">
-        {t.integrationsPluginsTitle}
-      </p>
-      <Marquee duration={55} gap="0.75rem" reverse>
-        {PLUGIN_NAMES.map((name) => (
-          <span
-            key={name}
-            className="whitespace-nowrap rounded-full border border-subtle/60 bg-surface/50 px-3 py-1.5 font-mono text-xs text-paragraph transition-colors duration-300 hover:border-primary-500/40 hover:text-body"
-          >
-            @bdocs/plugin-{name}
-          </span>
-        ))}
-      </Marquee>
+      <Reveal>
+        <p className="mb-5 mt-12 text-center font-mono text-xs uppercase tracking-[0.2em] text-muted">
+          {t.integrationsPluginsTitle}
+        </p>
+      </Reveal>
+      <Reveal>
+        <ul className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-2">
+          {PLUGIN_NAMES.map((name) => (
+            <li
+              key={name}
+              className="whitespace-nowrap rounded-full border border-subtle/60 bg-surface/50 px-3 py-1.5 font-mono text-xs text-paragraph transition-colors duration-300 hover:border-primary-500/40 hover:text-body"
+            >
+              @bdocs/plugin-{name}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </Section>
   )
 }

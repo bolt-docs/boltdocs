@@ -29,7 +29,7 @@ function PostCard({
   return (
     <Link
       href={`site:${post.path}`}
-      className="group shine glow-ring flex w-80 shrink-0 flex-col overflow-hidden rounded-2xl border border-subtle/40 bg-surface/60 transition-colors duration-300 hover:border-primary-500/40"
+      className="group flex w-80 shrink-0 flex-col overflow-hidden rounded-2xl border border-subtle/40 bg-surface/60 transition-colors duration-300 hover:border-primary-500/40"
     >
       <div className="relative aspect-video w-full overflow-hidden bg-code-bg">
         {post.coverImage ? (
@@ -105,13 +105,15 @@ export function FeaturedResources() {
       {/* SSR-safe mobile behavior: only the first card shows below md.
           window.matchMedia at render time crashes SSR and would hydrate a
           different post count than the server rendered. */}
-      <div className="scrollbar-hide mx-auto flex max-w-7xl gap-6 overflow-x-auto snap-x snap-mandatory [&>*+*]:max-md:hidden">
-        {recentPosts.map((post) => (
-          <div key={post.filePath} className="snap-start">
-            <PostCard post={post} base={config.base} />
-          </div>
-        ))}
-      </div>
+      <Reveal selector=".post-card" staggerAmount={0.08}>
+        <div className="scrollbar-hide mx-auto flex max-w-7xl snap-x snap-mandatory gap-6 overflow-x-auto [&>*+*]:max-md:hidden">
+          {recentPosts.map((post) => (
+            <div key={post.filePath} className="post-card snap-start">
+              <PostCard post={post} base={config.base} />
+            </div>
+          ))}
+        </div>
+      </Reveal>
       <div className="mx-auto mt-5 max-w-7xl flex justify-center md:hidden">
         <Link
           href="site:/blog"

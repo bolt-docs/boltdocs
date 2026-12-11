@@ -311,3 +311,17 @@
   z-index: 200 !important;
   pointer-events: none;
 }
+
+/* The mosaic above is composed for exactly six cards. Other counts flow as a
+   plain grid, and nine cards get a perfect 3×3 instead of a holed 4-column
+   mosaic. */
+.mb-card-grid:not([data-count="6"]) .magic-bento-card {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+@media (min-width: 1024px) {
+  .mb-card-grid[data-count="9"] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

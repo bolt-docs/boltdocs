@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { useTranslations } from '@/i18n/index'
 import { Link } from '@bdocs/ui-base/composition'
 import { Navbar } from '@/theme/navbar'
+import { ScrollProgress } from '@/components/animations'
 
 // Lazy loaders keep each external page in its own client chunk. Static
 // component references would pull every landing-page component into the
@@ -19,6 +20,7 @@ export const layout = ({ children }: { children: React.ReactNode }) => {
   const t = useTranslations()
   return (
     <div className="pb-0">
+      <ScrollProgress />
       <Banner
         id="banner-1"
         dismissible

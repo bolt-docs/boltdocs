@@ -11,36 +11,40 @@ export const Architecture = () => {
   const t = useTranslations()
 
   return (
-    <Section maxWidth="xl">
+    <Section id="architecture" maxWidth="xl">
       <Reveal>
-        <div className="text-center mb-14">
-          <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-body">
+        <div className="mb-14 text-center">
+          <h2 className="text-3xl font-black tracking-tighter text-body md:text-5xl">
             {t.architectureTitle}
           </h2>
-          <p className="max-w-3xl mx-auto text-lg leading-relaxed text-paragraph mt-3">
+          <p className="mx-auto mt-3 max-w-3xl text-lg leading-relaxed text-paragraph">
             {t.architectureDescription}
           </p>
         </div>
       </Reveal>
 
-      <div className="relative mx-auto max-w-4xl">
-        {/* The spine every layer hangs from. */}
-        <div
-          aria-hidden="true"
-          className="absolute left-5 top-4 bottom-4 w-px bg-linear-to-b from-primary-500/60 via-subtle to-transparent sm:left-1/2"
-        />
+      <Reveal
+        selector="ol > li"
+        staggerAmount={0.07}
+        className="mx-auto max-w-4xl"
+      >
+        <div className="relative">
+          {/* The spine every layer hangs from. */}
+          <div
+            aria-hidden="true"
+            className="absolute bottom-4 left-5 top-4 w-px bg-linear-to-b from-primary-500/60 via-subtle to-transparent"
+          />
 
-        <ol className="flex flex-col gap-3">
-          {ARCHITECTURE_LAYERS.map((layer, index) => (
-            <li key={layer.id}>
-              <Reveal delay={index * 0.06}>
-                <div className="glow-ring group relative flex items-start gap-4 rounded-2xl border border-subtle/60 bg-surface/40 p-4 sm:p-5 transition-all duration-300 hover:border-primary-500/40 hover:bg-surface/70 sm:ml-0">
+          <ol className="flex flex-col gap-3">
+            {ARCHITECTURE_LAYERS.map((layer, index) => (
+              <li key={layer.id}>
+                <div className="group relative flex items-start gap-4 rounded-2xl border border-subtle/60 bg-surface/40 p-4 transition-all duration-300 hover:border-primary-500/40 hover:bg-surface/70 sm:p-5">
                   <span className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border border-subtle/60 bg-main font-mono text-xs font-bold text-primary-400 transition-colors duration-300 group-hover:border-primary-500/50 group-hover:text-primary-300">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <code className="text-sm sm:text-base font-bold tracking-tight text-body">
+                      <code className="text-sm font-bold tracking-tight text-body sm:text-base">
                         {layer.id}
                       </code>
                       <span className="font-mono text-[11px] text-muted">
@@ -52,11 +56,11 @@ export const Architecture = () => {
                     </p>
                   </div>
                 </div>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-      </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Reveal>
     </Section>
   )
 }

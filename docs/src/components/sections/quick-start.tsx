@@ -21,22 +21,25 @@ export const QuickStart = () => {
   }
 
   return (
-    <Section maxWidth="xl">
+    <Section id="quick-start" maxWidth="xl">
       <Reveal>
-        <div className="text-center mb-14">
-          <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-body">
+        <div className="mb-14 text-center">
+          <h2 className="text-3xl font-black tracking-tighter text-body md:text-5xl">
             {t.quickStartTitle}
           </h2>
-          <p className="max-w-2xl mx-auto text-lg leading-relaxed text-paragraph mt-3">
+          <p className="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-paragraph">
             {t.quickStartDescription}
           </p>
         </div>
       </Reveal>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        {t.quickStartSteps.map((step, index) => (
-          <Reveal key={step.title} delay={index * 0.08} className="h-full">
-            <div className="shine glow-ring group flex h-full flex-col rounded-2xl border border-subtle/60 bg-surface/40 p-6 transition-colors duration-300 hover:border-primary-500/40 hover:bg-surface/70">
+      <Reveal selector=".qs-card" staggerAmount={0.1}>
+        <div className="grid gap-4 md:grid-cols-3">
+          {t.quickStartSteps.map((step, index) => (
+            <div
+              key={step.title}
+              className="qs-card group flex h-full flex-col rounded-2xl border border-subtle/60 bg-surface/40 p-6 transition-colors duration-300 hover:border-primary-500/40 hover:bg-surface/70"
+            >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs font-bold text-primary-400">
                   {String(index + 1).padStart(2, '0')}
@@ -82,9 +85,9 @@ export const QuickStart = () => {
                 </button>
               </div>
             </div>
-          </Reveal>
-        ))}
-      </div>
+          ))}
+        </div>
+      </Reveal>
     </Section>
   )
 }

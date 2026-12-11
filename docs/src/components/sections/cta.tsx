@@ -10,7 +10,7 @@ export const Cta = () => {
   return (
     <Section maxWidth="xl">
       <Reveal>
-        <div className="shine relative overflow-hidden rounded-3xl border border-subtle/60 bg-surface/50 px-6 py-14 text-center sm:px-12">
+        <div className="relative overflow-hidden rounded-3xl border border-subtle/60 bg-surface/50 px-6 py-14 text-center sm:px-12">
           {/* A soft light behind the copy, the same blue the site already uses. */}
           <div
             aria-hidden="true"

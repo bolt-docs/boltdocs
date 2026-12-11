@@ -59,7 +59,7 @@ export default function AboutPage() {
 
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <Reveal>
-            <div className="glow-ring shine h-full rounded-3xl border border-subtle/50 bg-surface/40 p-8 transition-colors duration-300 hover:border-primary-500/30">
+            <div className="h-full rounded-3xl border border-subtle/50 bg-surface/40 p-8 transition-colors duration-300 hover:border-primary-500/30">
               <Target className="mb-4 size-7 text-primary-400" />
               <h2 className="mb-3 text-2xl font-bold tracking-tight text-body">
                 {t.aboutMissionTitle}
@@ -71,7 +71,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="glow-ring shine h-full rounded-3xl border border-subtle/50 bg-surface/40 p-8 transition-colors duration-300 hover:border-primary-500/30">
+            <div className="h-full rounded-3xl border border-subtle/50 bg-surface/40 p-8 transition-colors duration-300 hover:border-primary-500/30">
               <HeartHandshake className="mb-4 size-7 text-primary-400" />
               <h2 className="mb-3 text-2xl font-bold tracking-tight text-body">
                 {t.aboutOpenSourceTitle}
