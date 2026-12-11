@@ -206,3 +206,9 @@ h2.font-black {
 .bdocs-prose p a {
   font-size: 1rem;
 }
+
+/* ── Search dialog ──────────────────────────────────────────────────────── */
+/* The 3.4 search input rendered at 14px; the theme's is 16px. */
+.bdocs-search-overlay input {
+  font-size: 0.875rem;
+}
