@@ -212,3 +212,21 @@ h2.font-black {
 .bdocs-search-overlay input {
   font-size: 0.875rem;
 }
+
+/* ── Search dialog panel ───────────────────────────────────────────────── */
+/* The 3.4 dialog is a 672px (max-w-2xl) surface panel with an 18px radius,
+   and its field is a 40px pill on the subtle fill with 24px inline padding.
+   Measured on boltdocs.vercel.app with the dialog open (Ctrl+K). */
+.bdocs-search-panel {
+  width: 42rem;
+  max-width: calc(100vw - 2rem);
+  border-radius: 1.125rem;
+  background-color: var(--color-surface);
+}
+
+.bdocs-search-field {
+  height: 2.5rem;
+  padding: 0.625rem 1.5rem;
+  border-radius: 0.625rem;
+  background-color: var(--color-subtle);
+}
