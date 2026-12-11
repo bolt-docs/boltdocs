@@ -270,30 +270,6 @@ h2.font-black {
   padding: 1.5rem;
 }
 
-/* ── Reading column ────────────────────────────────────────────────────── */
-/* Measured at 1440: the 3.4 prose column is 828px and the 4.0 one 928px.
-   The blog list is excluded: it spans the full 1152px on purpose. */
-.bdocs-page__column:not(:has(.mx-auto.max-w-6xl)) {
-  max-width: 51.75rem;
-}
-
-/* ── Layout gutter ─────────────────────────────────────────────────────── */
-/* The 3.4 docs layout puts the body at `md:px-5` (20px inline). */
-@media (min-width: 48rem) {
-  .bdocs-layout__body {
-    padding-inline: 1.25rem;
-  }
-}
-
-/* Two measured values, one arithmetic: with the 20px body gutter the column
-   had 4px less room than the 828px the 3.4 prose spans. The page's own
-   inline padding gives those back (28px instead of 32px), so both hold. */
-@media (min-width: 48rem) {
-  .bdocs-page__padded {
-    padding-inline: 1.75rem;
-  }
-}
-
 /* ── Scrollbars ────────────────────────────────────────────────────────── */
 /* The theme's reset hides the content scrollbar on `.boltdocs-content`, the
    3.x class name. 4.0 renamed it, so the scrollbar came back in the content
@@ -310,4 +286,32 @@ h2.font-black {
 .bdocs-toc__root::-webkit-scrollbar,
 .bdocs-page__column::-webkit-scrollbar {
   display: none;
+}
+
+/* ── Page nav ──────────────────────────────────────────────────────────── */
+/* The 3.4 card: `text-sm sm:text-base` for the page name and a hover state
+   (primary border, soft primary fill, primary label). */
+@media (min-width: 40rem) {
+  .bdocs-page-nav__label {
+    font-size: 1rem;
+  }
+}
+
+.bdocs-page-nav__card {
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.bdocs-page-nav__card:hover {
+  border-color: color-mix(in oklab, var(--color-primary-500) 50%, transparent);
+  background-color: color-mix(
+    in oklab,
+    var(--color-primary-500) 10%,
+    var(--color-surface)
+  );
+}
+
+.bdocs-page-nav__card:hover .bdocs-page-nav__label {
+  color: var(--color-primary-400);
 }
