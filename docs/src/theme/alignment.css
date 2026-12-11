@@ -146,3 +146,18 @@
 .bdocs-prose article p {
   line-height: 1.75;
 }
+
+/* ── Utility weights the theme was overriding ───────────────────────────── */
+/* The markup asks for these weights (`font-semibold`, `font-black`) on both
+   the 3.4 and the 4.0 site, but the theme's heading rules match the same
+   elements and, imported after Tailwind, win the tie. The 3.4 build resolved
+   them as written, so restate them at the same specificity, later. */
+h1.font-semibold,
+h2.font-semibold,
+h3.font-semibold {
+  font-weight: 600;
+}
+
+h2.font-black {
+  font-weight: 900;
+}
