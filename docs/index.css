@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&family=Geist:ital,wght@0,100..900;1,100..900&display=swap");
+/* Geist and Geist Mono are self-hosted: see src/theme/fonts.css. */
+@import "./src/theme/fonts.css";
 @import url("https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css");
 
 @import "tailwindcss";
