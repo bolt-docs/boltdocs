@@ -336,3 +336,28 @@ h2.font-black {
 .bdocs-page__meta {
   border-bottom-width: 0;
 }
+
+/* ── Left edge ──────────────────────────────────────────────────────────── */
+/* The logo icon, the tab text and the sidebar group labels should start at
+   the same x. The tab carries 16px of its own padding, so the row is pulled
+   back by exactly that. */
+.bdocs-navbar__tabs {
+  margin-inline-start: -1rem;
+}
+
+/* ── TOC "Need help?" ───────────────────────────────────────────────────── */
+/* No rule above it: this UI never outlines. And one type scale for the
+   block: an uppercase caption title over 14px links. */
+.bdocs-toc__help {
+  border-block-start-width: 0;
+}
+
+.bdocs-toc__help-title {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+.bdocs-toc__help-link {
+  font-size: 0.875rem;
+}
