@@ -293,3 +293,21 @@ h2.font-black {
     padding-inline: 1.75rem;
   }
 }
+
+/* ── Scrollbars ────────────────────────────────────────────────────────── */
+/* The theme's reset hides the content scrollbar on `.boltdocs-content`, the
+   3.x class name. 4.0 renamed it, so the scrollbar came back in the content
+   column, the sidebar and the TOC rail. The 3.4 site showed none of them. */
+.bdocs-layout__content,
+.bdocs-sidebar__content,
+.bdocs-toc__root,
+.bdocs-page__column {
+  scrollbar-width: none;
+}
+
+.bdocs-layout__content::-webkit-scrollbar,
+.bdocs-sidebar__content::-webkit-scrollbar,
+.bdocs-toc__root::-webkit-scrollbar,
+.bdocs-page__column::-webkit-scrollbar {
+  display: none;
+}

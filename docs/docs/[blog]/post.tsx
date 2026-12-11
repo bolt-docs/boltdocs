@@ -1,5 +1,3 @@
-import { OnThisPage } from '@/theme'
-
 import type { ReactNode, ComponentType } from 'react'
 import { useMergedComponents, usePost, formatDate } from '@bdocs/runtime'
 
@@ -17,7 +15,7 @@ export default function BlogPost({
   const post = usePost()
   if (!post) return null
 
-  const { title, date, lastUpdated, headings } = post
+  const { title, date, lastUpdated } = post
 
   const allComponents = useMergedComponents(mdxComponents)
   const { LastUpdated } = allComponents
@@ -46,13 +44,10 @@ export default function BlogPost({
         )}
       </header>
 
-      <div className="max-w-none flex flex-row gap-8">
-        <div className="min-w-0 flex-1">
-          <MDXComponent components={allComponents} />
-        </div>
-        <div className="sticky shrink-0">
-          <OnThisPage headings={headings} />
-        </div>
+      {/* The layout already renders the page TOC in its own rail; a second
+          one here duplicated the list and brought its own scrollbar. */}
+      <div className="max-w-none">
+        <MDXComponent components={allComponents} />
       </div>
 
       {lastUpdated && LastUpdated && (
