@@ -206,3 +206,11 @@ h2.font-black {
   line-height: 1.625;
   padding-inline-start: 0.375rem;
 }
+
+/* ── Links in prose ─────────────────────────────────────────────────────── */
+/* The 3.4 link component sets its own 16px, independent of the paragraph
+   around it (measured 16px on 18px prose). Aligning keeps guides at the
+   reference size; the blog was already 16px. */
+.bdocs-prose p a {
+  font-size: 1rem;
+}
