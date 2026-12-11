@@ -32,10 +32,12 @@ export function DocsTabs({
   return (
     <div className="mx-auto w-full px-5 md:px-6 max-md:px-2 select-none">
       {/* Navigation tabs rendered as links: role="none" keeps the list from
-          being announced as an ARIA tablist widget. */}
-      <T.List
+          being announced as an ARIA tablist widget. This is a plain container,
+          not the Tabs primitive's TabList: that primitive requires a Tabs
+          context, and these children are links rather than tab widgets. */}
+      <div
         role="none"
-        className="border-none py-0 scrollbar-hide relative flex flex-row gap-5 items-center overflow-x-auto"
+        className="bdocs-tabs__list border-none py-0 scrollbar-hide relative flex flex-row gap-5 items-center overflow-x-auto"
       >
         {tabs.map((tab, index) => {
           const isActive = index === activeIndex
@@ -69,7 +71,7 @@ export function DocsTabs({
           style={indicatorStyle}
           className="h-0.5 bg-body rounded-full transition-[width,transform,opacity] duration-200"
         />
-      </T.List>
+      </div>
     </div>
   )
 }

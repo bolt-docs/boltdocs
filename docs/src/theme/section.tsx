@@ -5,8 +5,6 @@ interface SectionProps {
   className?: string
   padding?: 'none' | 'sm' | 'md' | 'lg' | 'xl'
   maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'
-  /** Anchor target, so the hero can link to the next scene. */
-  id?: string
 }
 
 const paddingClasses = {
@@ -31,11 +29,9 @@ export const Section = ({
   className = '',
   padding = 'sm',
   maxWidth = 'xl',
-  id,
 }: SectionProps) => {
   return (
     <section
-      id={id}
       className={`px-6 md:px-12 ${paddingClasses[padding]} ${maxWidthClasses[maxWidth]} mx-auto ${className}`}
     >
       {children}

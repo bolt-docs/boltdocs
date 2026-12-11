@@ -546,12 +546,10 @@ const GlobalSpotlight = ({
 interface BentoCardGridProps {
   children: ReactNode
   gridRef: React.RefObject<HTMLDivElement | null>
-  /** Lets the stylesheet lay out counts other than the original six. */
-  count: number
 }
 
-const BentoCardGrid = ({ children, gridRef, count }: BentoCardGridProps) => (
-  <div className="mb-card-grid" data-count={count} ref={gridRef}>
+const BentoCardGrid = ({ children, gridRef }: BentoCardGridProps) => (
+  <div className="mb-card-grid" ref={gridRef}>
     {children}
   </div>
 )
@@ -629,7 +627,7 @@ export const MagicBento = ({
         `}</style>
       )}
 
-      <BentoCardGrid gridRef={gridRef} count={data.length}>
+      <BentoCardGrid gridRef={gridRef}>
         {data.map((card, index) => {
           const baseClassName = `magic-bento-card ${textAutoHide ? 'magic-bento-card--text-autohide' : ''} ${enableBorderGlow ? 'magic-bento-card--border-glow' : ''}`
           const cardProps = {
