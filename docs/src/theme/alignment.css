@@ -189,3 +189,9 @@ h2.font-black {
 .bdocs-page__column:has(.mx-auto.max-w-6xl) {
   max-width: 78rem;
 }
+
+/* The 3.4 list page has no TOC rail: the reading column runs full width.
+   Hidden only on pages that render the blog list. */
+.bdocs-layout__body:has(.mx-auto.max-w-6xl) > .bdocs-layout__aside {
+  display: none;
+}
