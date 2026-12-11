@@ -16,6 +16,8 @@ import {
   Vercel,
 } from '@/components/sections/icons-integrations'
 import { Section } from '@/theme'
+import { Marquee } from '@/components/animations'
+import { PLUGIN_NAMES } from '@/data/site-facts'
 
 type Integration = { name: string; icon: ReactNode }
 
@@ -52,13 +54,31 @@ export const Integrations = () => {
         </h2>
       </div>
 
-      <section className="flex w-full flex-row gap-10 flex-wrap justify-center mt-10">
+      <Marquee duration={38} gap="3.5rem" className="mt-10">
         {INTEGRATIONS.map((item) => (
-          <div key={item.name} className="flex items-center gap-2.5">
+          <div
+            key={item.name}
+            title={item.name}
+            className="flex items-center gap-2.5 opacity-70 transition-all duration-300 hover:opacity-100 hover:scale-110"
+          >
             <span>{item.icon}</span>
           </div>
         ))}
-      </section>
+      </Marquee>
+
+      <p className="mt-12 mb-4 text-center text-xs font-mono uppercase tracking-[0.2em] text-muted">
+        {t.integrationsPluginsTitle}
+      </p>
+      <Marquee duration={55} gap="0.75rem" reverse>
+        {PLUGIN_NAMES.map((name) => (
+          <span
+            key={name}
+            className="whitespace-nowrap rounded-full border border-subtle/60 bg-surface/50 px-3 py-1.5 font-mono text-xs text-paragraph transition-colors duration-300 hover:border-primary-500/40 hover:text-body"
+          >
+            @bdocs/plugin-{name}
+          </span>
+        ))}
+      </Marquee>
     </Section>
   )
 }

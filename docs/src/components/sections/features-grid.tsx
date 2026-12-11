@@ -5,74 +5,55 @@ import {
   Search,
   Library,
   Stethoscope,
+  Layers,
+  ArrowRightLeft,
+  Compass,
 } from 'lucide-react'
+import type { ComponentType } from 'react'
 import { useTranslations } from '@/i18n/index'
 import { MagicBento } from '@/components/effects/magic-bento'
 import type { BentoCardData } from '@/components/effects/magic-bento'
 import { Section } from '@/theme'
+import { Reveal } from '@/components/animations'
 
-const FEATURES: BentoCardData[] = [
-  {
-    icon: ImageDown,
-    label: 'Optimization',
-    title: 'Image Optimization',
-    description:
-      'Every image is compressed automatically at build time with Sharp and SVGO — AVIF, WebP, PNG and JPEG with zero config.',
-  },
-  {
-    icon: Languages,
-    label: 'Localization',
-    title: 'i18n & Versioning',
-    description:
-      'Ship docs in multiple locales with automatic fallbacks, version-based routing, and localized navigation.',
-  },
-  {
-    icon: Palette,
-    label: 'Framework',
-    title: 'CSS Agnostic',
-    description:
-      'Bring your own styling — Tailwind, UnoCSS, Sass or plain CSS. The engine stays out of your design system.',
-  },
-  {
-    icon: Search,
-    label: 'Ranking',
-    title: 'SEO Ready',
-    description:
-      'Automatic Open Graph images, sitemaps, structured data, and meta tags. Every page SEO-ready from line one.',
-  },
-  {
-    icon: Library,
-    label: 'Content',
-    title: 'Collections',
-    description:
-      'Group posts into rich collections with dates, tags, authors and typed frontmatter-driven metadata.',
-  },
-  {
-    icon: Stethoscope,
-    label: 'Health',
-    title: 'Doctor & Audit',
-    description:
-      'Deep diagnostics, dependency auditing, and hardened build checks surface problems before every deploy.',
-  },
+const FEATURE_ICONS: ComponentType<{ className?: string }>[] = [
+  ImageDown,
+  Languages,
+  Palette,
+  Search,
+  Library,
+  Stethoscope,
+  Layers,
+  ArrowRightLeft,
+  Compass,
 ]
 
 export const FeaturesGrid = () => {
   const t = useTranslations()
 
+  const features: BentoCardData[] = t.features.map((feature, index) => ({
+    label: feature.label,
+    title: feature.title,
+    description: feature.description,
+    icon: FEATURE_ICONS[index],
+  }))
+
   return (
     <Section maxWidth="xl" className="relative max-md:pb-0">
-      <div className="text-center mb-16">
-        <h2 className="text-3xl md:text-5xl text-center font-black tracking-tighter text-body">
-          {t.featuresTitle}
-        </h2>
-        <p className="max-w-2xl mx-auto text-lg leading-relaxed text-paragraph mt-2">
-          {t.featuresDescription}
-        </p>
-      </div>
+      <Reveal>
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-5xl text-center font-black tracking-tighter text-body">
+            {t.featuresTitle}
+          </h2>
+          <p className="max-w-2xl mx-auto text-lg leading-relaxed text-paragraph mt-2">
+            {t.featuresDescription}
+          </p>
+        </div>
+      </Reveal>
 
       <MagicBento
         variant="featured"
-        data={FEATURES}
+        data={features}
         textAutoHide
         enableStars
         enableSpotlight

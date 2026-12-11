@@ -8,6 +8,8 @@ import {
 } from 'lucide-react'
 import { cn } from '@bdocs/theme-neutral'
 import { Section } from '@/theme/section'
+import { useTranslations } from '@/i18n/index'
+import { Counter, Reveal } from '@/components/animations'
 
 type RoadmapItem = {
   title: string
@@ -214,23 +216,25 @@ const STATUS_META = {
 } as const
 
 function StatusPill({ status }: { status: RoadmapItem['status'] }) {
+  const t = useTranslations()
   if (status === 'shipped') {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-success-500/10 px-2 py-0.5 text-[11px] font-medium text-success-500">
-        <CheckCircle2 className="size-3" /> Shipped
+        <CheckCircle2 className="size-3" /> {t.roadmapTabShipped}
       </span>
     )
   }
   if (status === 'in-progress') {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-accent-500/10 px-2 py-0.5 text-[11px] font-medium text-accent-400">
-        <LoaderCircle className="size-3 animate-spin" /> Active
+        <LoaderCircle className="size-3 animate-spin" />{' '}
+        {t.roadmapTabInProgress}
       </span>
     )
   }
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-subtle px-2 py-0.5 text-[11px] font-medium text-muted">
-      <Clock className="size-3" /> Planned
+      <Clock className="size-3" /> {t.roadmapTabPlanning}
     </span>
   )
 }
@@ -312,6 +316,7 @@ function SectionHeading({
 }
 
 export default function RoadmapPage() {
+  const t = useTranslations()
   const [tab, setTab] = useState<
     'all' | 'shipped' | 'in-progress' | 'planning'
   >('all')
@@ -329,13 +334,19 @@ export default function RoadmapPage() {
           : planning
 
   const tabs = [
-    { key: 'all' as const, label: `All (${ROADMAP.length})` },
-    { key: 'shipped' as const, label: `Shipped (${shipped.length})` },
+    { key: 'all' as const, label: `${t.roadmapTabAll} (${ROADMAP.length})` },
+    {
+      key: 'shipped' as const,
+      label: `${t.roadmapTabShipped} (${shipped.length})`,
+    },
     {
       key: 'in-progress' as const,
-      label: `In Progress (${inProgress.length})`,
+      label: `${t.roadmapTabInProgress} (${inProgress.length})`,
     },
-    { key: 'planning' as const, label: `Planned (${planning.length})` },
+    {
+      key: 'planning' as const,
+      label: `${t.roadmapTabPlanning} (${planning.length})`,
+    },
   ]
 
   const showSections = tab === 'all'
@@ -344,36 +355,67 @@ export default function RoadmapPage() {
   return (
     <div className="min-h-screen overflow-hidden font-sans text-body antialiased">
       <Section padding="sm" maxWidth="xl">
-        <header className="mx-auto mb-6 max-w-3xl text-center">
-          <h1 className="text-3xl font-semibold tracking-tighter text-body md:text-5xl">
-            What&apos;s coming next
-          </h1>
-          <p className="mx-auto mt-3 text-sm text-paragraph md:text-base">
-            Boltdocs 4.0 is the current release: an ESM-only core on Vite 8.3,
-            the UI in @bdocs/theme-neutral, @bdocs/runtime and
-            @bdocs/primitives, and a boltdocs migrate command for 3.x sites.
-            Below is what has shipped and what is still planned.
-          </p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-paragraph">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="size-2 rounded-full bg-success-500" />
-              {shipped.length} shipped
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="size-2 animate-pulse rounded-full bg-accent-500" />
-              {inProgress.length} in progress
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="size-2 rounded-full bg-dim/60" />
-              {planning.length} planned
-            </span>
+        <Reveal>
+          <header className="mx-auto mb-6 max-w-3xl text-center">
+            <h1 className="text-3xl font-semibold tracking-tighter text-body md:text-5xl">
+              {t.roadmapTitle}
+            </h1>
+            <p className="mx-auto mt-3 text-sm text-paragraph md:text-base">
+              {t.roadmapSubtitle}
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-paragraph">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-2 rounded-full bg-success-500" />
+                <Counter value={shipped.length} /> {t.roadmapShippedLabel}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-2 animate-pulse rounded-full bg-accent-500" />
+                <Counter value={inProgress.length} /> {t.roadmapInProgressLabel}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-2 rounded-full bg-dim/60" />
+                <Counter value={planning.length} /> {t.roadmapPlanningLabel}
+              </span>
+            </div>
+          </header>
+        </Reveal>
+
+        <Reveal>
+          <div className="mx-auto mb-10 mt-8 max-w-2xl">
+            <p className="mb-4 text-center font-mono text-xs uppercase tracking-[0.2em] text-muted">
+              {t.roadmapTimelineTitle}
+            </p>
+            <ol className="relative flex items-start justify-between gap-2">
+              <div
+                aria-hidden="true"
+                className="absolute left-8 right-8 top-1.5 h-px bg-subtle"
+              />
+              {t.roadmapTimeline.map((entry) => (
+                <li
+                  key={entry.version}
+                  className="relative flex flex-1 flex-col items-center gap-2 text-center"
+                >
+                  <span
+                    className={cn('size-3 rounded-full ring-4 ring-main', {
+                      'bg-success-500': entry.state === 'stable',
+                      'animate-pulse bg-primary-500': entry.state === 'next',
+                      'bg-dim/60': entry.state === 'planned',
+                    })}
+                  />
+                  <span className="font-mono text-sm font-bold text-body">
+                    {entry.version}
+                  </span>
+                  <span className="text-xs text-muted">{entry.label}</span>
+                </li>
+              ))}
+            </ol>
           </div>
-        </header>
+        </Reveal>
 
         <div className="sticky top-16 z-20 -mx-2 mb-6 flex justify-center px-2 py-2 backdrop-blur-sm">
           <div
             role="tablist"
-            aria-label="Roadmap filters"
+            aria-label={t.roadmapFiltersLabel}
             className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-surface p-1"
           >
             {tabs.map((t) => (
@@ -398,53 +440,59 @@ export default function RoadmapPage() {
 
         {showSections ? (
           <div className="flex flex-col gap-8">
-            <section aria-labelledby="shipped-heading">
-              <div id="shipped-heading">
-                <SectionHeading
-                  icon={CheckCircle2}
-                  label="Shipped"
-                  tone="bg-success-500/10 text-success-500"
-                  count={shipped.length}
-                />
-              </div>
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                {shipped.map((item) => (
-                  <RoadmapItemCard key={item.title} item={item} />
-                ))}
-              </div>
-            </section>
+            <Reveal>
+              <section aria-labelledby="shipped-heading">
+                <div id="shipped-heading">
+                  <SectionHeading
+                    icon={CheckCircle2}
+                    label={t.roadmapTabShipped}
+                    tone="bg-success-500/10 text-success-500"
+                    count={shipped.length}
+                  />
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                  {shipped.map((item) => (
+                    <RoadmapItemCard key={item.title} item={item} />
+                  ))}
+                </div>
+              </section>
+            </Reveal>
 
-            <section aria-labelledby="progress-heading">
-              <div id="progress-heading">
-                <SectionHeading
-                  icon={Hammer}
-                  label="In Progress"
-                  tone="bg-accent-500/10 text-accent-400"
-                  count={inProgress.length}
-                />
-              </div>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {inProgress.map((item) => (
-                  <RoadmapItemCard key={item.title} item={item} />
-                ))}
-              </div>
-            </section>
+            <Reveal>
+              <section aria-labelledby="progress-heading">
+                <div id="progress-heading">
+                  <SectionHeading
+                    icon={Hammer}
+                    label={t.roadmapTabInProgress}
+                    tone="bg-accent-500/10 text-accent-400"
+                    count={inProgress.length}
+                  />
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {inProgress.map((item) => (
+                    <RoadmapItemCard key={item.title} item={item} />
+                  ))}
+                </div>
+              </section>
+            </Reveal>
 
-            <section aria-labelledby="planned-heading">
-              <div id="planned-heading">
-                <SectionHeading
-                  icon={CircleDot}
-                  label="Planned"
-                  tone="bg-surface text-muted"
-                  count={planning.length}
-                />
-              </div>
-              <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
-                {planning.map((item) => (
-                  <RoadmapItemRow key={item.title} item={item} />
-                ))}
-              </ul>
-            </section>
+            <Reveal>
+              <section aria-labelledby="planned-heading">
+                <div id="planned-heading">
+                  <SectionHeading
+                    icon={CircleDot}
+                    label={t.roadmapTabPlanning}
+                    tone="bg-surface text-muted"
+                    count={planning.length}
+                  />
+                </div>
+                <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+                  {planning.map((item) => (
+                    <RoadmapItemRow key={item.title} item={item} />
+                  ))}
+                </ul>
+              </section>
+            </Reveal>
           </div>
         ) : (
           <ul
