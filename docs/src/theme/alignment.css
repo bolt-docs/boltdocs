@@ -178,6 +178,9 @@ h2.font-black {
 .bdocs-prose p.text-sm:not(article p) {
   font-size: 0.875rem;
   line-height: 1.625;
+  /* The 3.4 excerpt carries no vertical margin; the theme's prose margins
+     made each list card 40px taller (562 vs 522). */
+  margin-block: 0;
 }
 
 /* ── Blog list width ────────────────────────────────────────────────────── */
