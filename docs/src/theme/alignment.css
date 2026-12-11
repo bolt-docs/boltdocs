@@ -23,9 +23,14 @@
   color: color-mix(in oklab, var(--color-body) 80%, transparent);
 }
 
+/* The deployed 3.4 rail shows group titles at 14px, sentence case and full
+   ink (the source has since moved to an 11px uppercase label). */
 .bdocs-sidebar__group-header {
-  letter-spacing: 0.1em;
-  color: color-mix(in oklab, var(--color-muted) 50%, transparent);
+  font-size: 0.875rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--color-body);
 }
 
 /* ── Navbar and section tabs ─────────────────────────────────────────────── */
