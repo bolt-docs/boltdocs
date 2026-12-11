@@ -1,0 +1,64 @@
+/*
+ * Aligns the 4.0 docs chrome with the deployed 3.4 site.
+ *
+ * Measured on both (1440px): the 4.0 rail renders links at 16px with a 14px
+ * radius, the tabs at 16px/600, while the 3.4 site uses 14px links with a
+ * 10px radius and 14px/500 tabs. These are the theme's public `bdocs-*`
+ * classes, overridden here for this site only: the primitives are untouched.
+ */
+
+/* ── Sidebar ─────────────────────────────────────────────────────────────── */
+.bdocs-sidebar__item,
+.bdocs-sidebar__subgroup-link {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  padding-inline: 0.625rem;
+  border-radius: 0.625rem;
+}
+
+/* The 3.4 rail shows links at 80% ink; the active one keeps the theme's
+   brand colour because that rule carries the `[data-active]` attribute. */
+.bdocs-sidebar__item:not([data-active]),
+.bdocs-sidebar__subgroup-link:not([data-active]) {
+  color: color-mix(in oklab, var(--color-body) 80%, transparent);
+}
+
+.bdocs-sidebar__group-header {
+  letter-spacing: 0.1em;
+  color: color-mix(in oklab, var(--color-muted) 50%, transparent);
+}
+
+/* ── Navbar and section tabs ─────────────────────────────────────────────── */
+.bdocs-tabs__nav-link,
+.bdocs-tabs__tab,
+.bdocs-navbar__link,
+.bdocs-navbar__dropdown-trigger {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* ── On this page ───────────────────────────────────────────────────────── */
+.bdocs-toc__header,
+.bdocs-on-this-page__header {
+  font-size: 0.875rem;
+}
+
+.bdocs-toc__link,
+.bdocs-on-this-page__link {
+  line-height: 1.3;
+}
+
+/* ── Page title ─────────────────────────────────────────────────────────── */
+/* The 3.4 site rendered the page title at its H1 scale (40px/50px); the
+   theme uses 36px. */
+.bdocs-page__title {
+  font-size: 2.5rem;
+  line-height: 3.125rem;
+  letter-spacing: -1px;
+}
+
+/* ── Callouts ───────────────────────────────────────────────────────────── */
+/* This docs UI never outlines a card: the tinted fill carries the status. */
+.bdocs-callout {
+  border-width: 0;
+}

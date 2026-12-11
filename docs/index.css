@@ -22,6 +22,8 @@
 @import "./src/theme/prose.css";
 /* React Bits MagicBento — Powerful Features bento grid styles */
 @import "./src/components/effects/magic-bento.css";
+/* Site-level alignment of the docs chrome with the 3.4 look. */
+@import "./src/theme/alignment.css";
 /* Last: @font-face rules may not precede other @imports. */
 @import "./src/theme/fonts.css";
 
