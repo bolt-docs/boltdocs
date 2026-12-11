@@ -161,3 +161,9 @@ h3.font-semibold {
 h2.font-black {
   font-weight: 900;
 }
+
+/* ── Mobile drawer ──────────────────────────────────────────────────────── */
+/* The 3.4 menu dimmed the page behind it to 60%; the theme uses 20%. */
+.bdocs-sidebar__mobile-overlay {
+  background-color: rgb(0 0 0 / 0.6);
+}
