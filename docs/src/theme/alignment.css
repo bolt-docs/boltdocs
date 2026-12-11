@@ -262,3 +262,10 @@ h2.font-black {
   font-size: 1rem;
   line-height: 1.5;
 }
+
+/* ── Mobile navbar menu ────────────────────────────────────────────────── */
+/* The 3.4 MobileMenu dialog is a full-screen panel with 24px padding and a
+   16px gap between its navigation rows. */
+.bdocs-navbar__mobile-surface {
+  padding: 1.5rem;
+}
