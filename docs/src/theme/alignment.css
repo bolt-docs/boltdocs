@@ -269,3 +269,10 @@ h2.font-black {
 .bdocs-navbar__mobile-surface {
   padding: 1.5rem;
 }
+
+/* ── Reading column ────────────────────────────────────────────────────── */
+/* Measured at 1440: the 3.4 prose column is 828px and the 4.0 one 928px.
+   The blog list is excluded: it spans the full 1152px on purpose. */
+.bdocs-page__column:not(:has(.mx-auto.max-w-6xl)) {
+  max-width: 51.75rem;
+}
