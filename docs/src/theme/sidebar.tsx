@@ -113,7 +113,7 @@ export function Sidebar({ routes, config }: SidebarProps) {
           )}
           <SidebarPrimitive.Items
             routes={routes}
-            className="flex flex-col gap-6 pl-2"
+            className="flex flex-col gap-6"
             classNames={sidebarClassNames}
           />
         </SidebarPrimitive.Content>
