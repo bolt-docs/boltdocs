@@ -230,3 +230,22 @@ h2.font-black {
   border-radius: 0.625rem;
   background-color: var(--color-subtle);
 }
+
+/* ── Banner ────────────────────────────────────────────────────────────── */
+/* The site passes `bg-white text-black` to the banner, but the theme's own
+   banner rules win over those utilities, so it rendered as a blue wash with
+   blue 10px text. The 3.4 banner is a white strip with black 12px/600 text
+   (measured: 37px tall, padding 10x16). */
+.bdocs-banner {
+  background-color: #fff;
+  color: #000;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.bdocs-banner__text,
+.bdocs-banner a,
+.bdocs-banner svg {
+  font-size: 0.75rem;
+  color: #000;
+}
