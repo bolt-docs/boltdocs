@@ -329,3 +329,10 @@ h2.font-black {
 .bdocs-navbar {
   border-bottom-width: 0;
 }
+
+/* The tab row and the page meta carry a full-width rule each. The docs UI
+   uses the active tab's indicator instead, and never outlines content. */
+.bdocs-navbar__tabs,
+.bdocs-page__meta {
+  border-bottom-width: 0;
+}
