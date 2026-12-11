@@ -172,3 +172,10 @@ h2.font-black {
 .bdocs-sidebar__mobile-overlay {
   background-color: rgb(0 0 0 / 0.6);
 }
+
+/* A paragraph that already declares its own size (an excerpt with `text-sm`)
+   keeps it: the guide-prose rule above is for undecorated reading copy. */
+.bdocs-prose p.text-sm:not(article p) {
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
