@@ -276,3 +276,11 @@ h2.font-black {
 .bdocs-page__column:not(:has(.mx-auto.max-w-6xl)) {
   max-width: 51.75rem;
 }
+
+/* ── Layout gutter ─────────────────────────────────────────────────────── */
+/* The 3.4 docs layout puts the body at `md:px-5` (20px inline). */
+@media (min-width: 48rem) {
+  .bdocs-layout__body {
+    padding-inline: 1.25rem;
+  }
+}
