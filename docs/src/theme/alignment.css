@@ -64,14 +64,21 @@
 }
 
 /* ── Prose ──────────────────────────────────────────────────────────────── */
-/* The 3.4 reading column rendered paragraphs at 18px with the same 1.625
-   line-height the theme uses, and section headings at 600. */
-.bdocs-prose p {
+/* The 3.4 reading column rendered guide paragraphs at 18px with the same
+   1.625 line-height the theme uses, and section headings at 600.
+   Collection posts render an <article> inside the prose and the 3.4 blog
+   used 16px/1.75, so they keep their own scale. */
+.bdocs-prose p:not(article p) {
   font-size: 1.125rem;
   line-height: 1.625;
 }
 
 .bdocs-prose h2 {
+  font-weight: 600;
+}
+
+/* The 3.4 post title was semibold; the prose h1 rule otherwise wins at 700. */
+.bdocs-prose article h1 {
   font-weight: 600;
 }
 
@@ -132,4 +139,10 @@
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 0.625rem;
+}
+
+/* The 3.4 blog read at 16px/1.75; the theme's prose line-height wins over
+   the post's own leading utility, so restate it here. */
+.bdocs-prose article p {
+  line-height: 1.75;
 }
