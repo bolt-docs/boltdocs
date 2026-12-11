@@ -249,3 +249,16 @@ h2.font-black {
   font-size: 0.75rem;
   color: #000;
 }
+
+/* ── 404 ───────────────────────────────────────────────────────────────── */
+/* The 3.4 not-found page renders a 24px/600 title and 16px/1.5 copy. */
+.bdocs-not-found__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+}
+
+.bdocs-not-found__text {
+  font-size: 1rem;
+  line-height: 1.5;
+}
