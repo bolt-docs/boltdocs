@@ -93,7 +93,12 @@ export function SidebarMobile({
       isDismissable={true}
       className={cn('bdocs-sidebar__mobile-overlay', overlayClassName)}
     >
-      <Modal className={cn('bdocs-sidebar__modal', className)}>
+      {/* `Modal` renders nothing unless it is told the state: the overlay
+          opens, and without this the drawer inside it never appears. */}
+      <Modal
+        isOpen={isSidebarOpen}
+        className={cn('bdocs-sidebar__modal', className)}
+      >
         <Dialog className={cn('bdocs-sidebar__dialog', dialogClassName)}>
           {children}
         </Dialog>
