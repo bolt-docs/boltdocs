@@ -284,3 +284,12 @@ h2.font-black {
     padding-inline: 1.25rem;
   }
 }
+
+/* Two measured values, one arithmetic: with the 20px body gutter the column
+   had 4px less room than the 828px the 3.4 prose spans. The page's own
+   inline padding gives those back (28px instead of 32px), so both hold. */
+@media (min-width: 48rem) {
+  .bdocs-page__padded {
+    padding-inline: 1.75rem;
+  }
+}
