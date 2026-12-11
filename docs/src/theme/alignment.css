@@ -115,3 +115,21 @@
 .bdocs-table__cell {
   padding: 0.75rem 1.25rem;
 }
+
+/* ── Navbar controls ────────────────────────────────────────────────────── */
+/* The 3.4 search field was a 36px pill (14px radius, 14px label) and its
+   icon buttons were 36x36 with a 10px radius. */
+.bdocs-search-trigger {
+  font-size: 0.875rem;
+  height: 2.25rem;
+  border-radius: 0.875rem;
+}
+
+.bdocs-navbar__search-mobile,
+.bdocs-theme-toggle__trigger,
+.bdocs-navbar__menu-toggle {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.625rem;
+}
