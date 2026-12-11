@@ -179,3 +179,13 @@ h2.font-black {
   font-size: 0.875rem;
   line-height: 1.625;
 }
+
+/* ── Blog list width ────────────────────────────────────────────────────── */
+/* The list is `mx-auto max-w-6xl` and spans 1152px on the 3.4 site. In 4.0
+   the page column caps it at 64rem, leaving 928px (two 464px cards instead
+   of two 576px ones). 78rem = the list's 1152px plus the section's padding.
+   Measured after: 1032px, because the content area itself is 1192px on this
+   page (still reserving the TOC rail); the last 120px need that rail gone. */
+.bdocs-page__column:has(.mx-auto.max-w-6xl) {
+  max-width: 78rem;
+}
