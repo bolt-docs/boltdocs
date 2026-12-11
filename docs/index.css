@@ -148,3 +148,21 @@ body,
 #root {
   background-color: var(--color-main);
 }
+
+/*
+ * Typeface: Geist for the document, Geist Mono for code.
+ *
+ * These four tokens live in @bdocs/theme-neutral and are declared again by its
+ * stylesheet, which is imported above this file's own token import. At equal
+ * specificity the last declaration wins, so overriding them in tokens.css has
+ * no effect: the override has to come after the theme import, here.
+ *
+ *   --bdocs-page-font / --bdocs-code-font   the document (reset.css)
+ *   --bdocs-font-family / --bdocs-font-mono the theme's components
+ */
+:root {
+  --bdocs-font-family: var(--font-sans);
+  --bdocs-font-mono: var(--font-mono);
+  --bdocs-page-font: var(--font-sans);
+  --bdocs-code-font: var(--font-mono);
+}
